@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router';
 import { FiMenu, FiX } from 'react-icons/fi';
-// import Logo from '../Logo/Logo';
 import useAuth from '../../Hooks/useAuth'
 import ThemeToggle from '../ThemeToggle/ThemeToggle';
+import Logo from '../Logo/Logo';
 
 const Navbar = () => {
     const { user, logOut } = useAuth();
@@ -13,8 +13,7 @@ const Navbar = () => {
     const links = (
         <>
             <NavLink className='hover:bg-[#07A698] px-3 py-2 hover:rounded-lg block hover:text-white' to={'/'}>Home</NavLink>
-            <NavLink className='hover:bg-[#07A698] px-3 py-2 hover:rounded-lg block hover:text-white' to={'/sendParcel'}>Send a Parcel</NavLink>
-            <NavLink className='hover:bg-[#07A698] px-3 py-2 hover:rounded-lg block hover:text-white' to={'/coverage'}>Coverage</NavLink>
+            
         </>
     );
 
@@ -28,7 +27,7 @@ const Navbar = () => {
                 <button className="lg:hidden text-2xl" onClick={toggleDrawer}>
                     {isDrawerOpen ? <FiX /> : <FiMenu />}
                 </button>
-                {/* <Logo></Logo> */}
+                <Logo></Logo>
             </div>
 
             <div className="hidden lg:flex flex-1 justify-center">
