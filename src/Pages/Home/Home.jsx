@@ -5,6 +5,7 @@ import CompanyMarquee from '../../Components/CompanyMarquee/CompanyMarquee';
 import HowWeStartJourney from '../../Components/HowWeStartJourney/HowWeStartJourney';
 import BecomeInstructorSection from '../../Components/BecomeInstructorSection/BecomeInstructorSection';
 import OurHeadquater from '../../Components/OurHeadquater/OurHeadquater';
+import FAQ from '../../Components/FAQ/FAQ';
 
 const Home = () => {
     return (
@@ -13,6 +14,7 @@ const Home = () => {
             <HowWeStartJourney></HowWeStartJourney>
             <BecomeInstructorSection></BecomeInstructorSection>
             <CompanyMarquee></CompanyMarquee>
+            <FAQ></FAQ>
             <OurHeadquater></OurHeadquater>
             <ScrollRestoration></ScrollRestoration>
         </div>
