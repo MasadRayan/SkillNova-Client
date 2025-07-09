@@ -10,3 +10,6 @@
   font-style: normal;
 }
 
+nav a.active {
+  color: #07A698;
+}

@@ -31,6 +31,8 @@ const Footer = () => {
                     <h3 className="text-lg font-semibold mb-4">Links</h3>
                     <ul className="space-y-2">
                         <NavLink className='px-3 py-2 hover:rounded-lg block hover:text-[#07A698]' to={'/'}>Home</NavLink>
+                        <NavLink className='px-3 py-2 hover:rounded-lg block hover:text-[#07A698]' to={'/allClasses'}>All Classes</NavLink>
+                        <NavLink className='px-3 py-2 hover:rounded-lg block hover:text-[#07A698]' to={'/teachON'}>Teach on SkillNova</NavLink>
 
                     </ul>
                 </div>

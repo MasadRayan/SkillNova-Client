@@ -13,6 +13,8 @@ const Navbar = () => {
     const links = (
         <>
             <NavLink className='hover:bg-[#07A698] px-3 py-2 hover:rounded-lg block hover:text-white' to={'/'}>Home</NavLink>
+            <NavLink className='hover:bg-[#07A698] px-3 py-2 hover:rounded-lg block hover:text-white' to={'/allClasses'}>All Classes</NavLink>
+            <NavLink className='hover:bg-[#07A698] px-3 py-2 hover:rounded-lg block hover:text-white' to={'/teachON'}>Teach on SkillNova</NavLink>
             
         </>
     );

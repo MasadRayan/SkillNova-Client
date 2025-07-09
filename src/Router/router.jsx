@@ -4,6 +4,9 @@ import RootLayout from "../Layouts/RootLayout";
 import Home from "../Pages/Home/Home";
 import Login from "../Pages/Login/Login";
 import Register from "../Pages/Register/Register";
+import AllClasses from "../Pages/AllClasses/AllClasses";
+import PrivateRoute from "../Routes/PrivateRoute";
+import BeATeacher from "../Pages/BeATeacher/BeATeacher";
 
 export const router  = createBrowserRouter([
     {
@@ -21,6 +24,16 @@ export const router  = createBrowserRouter([
             {
                 path: 'register',
                 Component: Register
+            },
+            {
+                path: 'allClasses',
+                Component:AllClasses
+            },
+            {
+                path: 'teachON',
+                element: <PrivateRoute>
+                    <BeATeacher></BeATeacher>
+                </PrivateRoute>
             }
         ]
     }
