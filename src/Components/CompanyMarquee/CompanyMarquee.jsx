@@ -13,7 +13,7 @@ const CompanyMarquee = () => {
     return (
         <section className="py-10 ">
             <div className="mx-auto px-4">
-                <h2 className="text-2xl font-bold text-center">Trusted Our Trusted Partners</h2>
+                <h2 className="text-3xl md:text-5xl mb-5 font-bold text-center">Our Trusted <span className='text-[#07A698]'>Partners</span></h2>
 
                 <Marquee pauseOnHover speed={50} gradient={false} className='bg-white py-10 rounded-2xl'>
                     {images.map((logo, idx) => (
