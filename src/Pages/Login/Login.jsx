@@ -10,7 +10,7 @@ import Lottie from 'lottie-react'
 
 
 const Login = () => {
-    const { signImWithGoogle, signInUser, setUser } = useAuth();
+    const { signImWithGoogle, loginUser, setUser } = useAuth();
     const location = useLocation();
     const navigate = useNavigate()
     const axiosInstance = useAxios()
@@ -25,10 +25,9 @@ const Login = () => {
 
     const onSubmit = data => {
         const { email, password } = data;
-        signInUser(email, password)
+        loginUser(email, password)
             .then((userCredential) => {
                 const user = userCredential.user;
-                // console.log(user);
                 setUser(user);
                 toast.success("You have successfully logged in")
                 navigate(location.state?.from?.pathname || '/');
@@ -55,7 +54,6 @@ const Login = () => {
                     lastLogin: new Date().toISOString()
                 }
                 const userRes = await axiosInstance.post('/users', userInfo);
-                console.log(userRes.data);
                 navigate(location.state?.from?.pathname || '/');
             })
             .catch((error) => {

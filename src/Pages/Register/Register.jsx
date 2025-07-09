@@ -11,13 +11,11 @@ import useAuth from '../../Hooks/useAuth';
 
 
 const Register = () => {
-    const { createUser, signImWithGoogle, setUser, updateUser } = useAuth();
+    const { createUser, signImWithGoogle,  updateUser } = useAuth();
     const location = useLocation();
     const navigate = useNavigate();
     const [profilePic, setProfilePic] = useState('')
     const axiosInstance = useAxios()
-    console.log('Redirect to:', location.state?.from?.pathname || '/');
-
     
     const { register,
         handleSubmit,
@@ -40,9 +38,8 @@ const Register = () => {
                     createdAt: new Date().toISOString(),
                     lastLogin: new Date().toISOString()
                 }
-
                 const userRes = await axiosInstance.post('/users', userInfo);
-                // console.log(userRes.data);
+                console.log(userInfo);
 
 
                 // set image in the firebase
@@ -79,7 +76,6 @@ const Register = () => {
                     lastLogin: new Date().toISOString()
                 }
                 const userRes = await axiosInstance.post('/users', userInfo);
-                console.log(userRes.data);
 
                 navigate(location.state?.from?.pathname || '/');
                 toast.success("Your Profile has been created")
@@ -99,6 +95,7 @@ const Register = () => {
         const imageURL = `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_image_upload}`
 
         const res = await axios.post(imageURL, formData)
+        console.log(res.data.data.url);
         setProfilePic(res.data.data.url);
     }
 
