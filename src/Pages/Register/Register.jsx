@@ -11,7 +11,7 @@ import useAuth from '../../Hooks/useAuth';
 
 
 const Register = () => {
-    const { createUser, signImWithGoogle,  updateUser } = useAuth();
+    const { createUser, signImWithGoogle,setUser,  updateUser } = useAuth();
     const location = useLocation();
     const navigate = useNavigate();
     const [profilePic, setProfilePic] = useState('')
@@ -49,6 +49,7 @@ const Register = () => {
                 }
                 updateUser(userProfile)
                     .then(() => {
+                        setUser({...user, displayName: data.name, photoURL: profilePic})
                         navigate(location.state?.from?.pathname || '/');
                         toast.success("Your Profile has been created")
                     })

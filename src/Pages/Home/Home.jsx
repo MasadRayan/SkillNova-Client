@@ -2,11 +2,13 @@ import React from 'react';
 import Banner from '../../Components/Banner/Banner';
 import { ScrollRestoration } from 'react-router';
 import CompanyMarquee from '../../Components/CompanyMarquee/CompanyMarquee';
+import HowWeStartJourney from '../../Components/HowWeStartJourney/HowWeStartJourney';
 
 const Home = () => {
     return (
         <div>
             <Banner></Banner>
+            <HowWeStartJourney></HowWeStartJourney>
             <CompanyMarquee></CompanyMarquee>
             <ScrollRestoration></ScrollRestoration>
         </div>
