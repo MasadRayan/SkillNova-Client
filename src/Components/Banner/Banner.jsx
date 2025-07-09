@@ -41,8 +41,8 @@ const Banner = () => {
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ duration: 0.8 }}
                             >
-                                <h1 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
-                                    Best <span className="bg-[#07A698] text-white px-2 py-1 rounded-lg">Online</span> Platform to Learn Everything
+                                <h1 className="text-4xl md:text-5xl font-bold  leading-tight">
+                                    Best Online Platform to Learn Everything
                                 </h1>
                                 <p className="mt-4 text-gray-600">
                                     Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit.
@@ -87,7 +87,7 @@ const Banner = () => {
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.8, delay: 0.2 }}
                             >
-                                <h2 className="text-4xl md:text-5xl font-bold text-gray-800">
+                                <h2 className="text-4xl md:text-5xl font-bold ">
                                     Discover New Skills at Your Own Pace
                                 </h2>
                                 <p className="mt-4 text-gray-600">
@@ -132,7 +132,7 @@ const Banner = () => {
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.8 }}
                             >
-                                <h1 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
+                                <h1 className="text-4xl md:text-5xl font-bold  leading-tight">
                                     Level Up Your <span className="text-[#07A698]">Skills</span> with Expert Mentors
                                 </h1>
                                 <p className="mt-4 text-gray-600 text-lg">
