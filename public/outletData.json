@@ -1,0 +1,131 @@
+[
+    {
+        "region": "Dhaka",
+        "district": "Dhaka",
+        "city": "Dhaka",
+        "covered_area": [
+            "Uttara",
+            "Dhanmondi",
+            "Mirpur",
+            "Mohammadpur"
+        ],
+        "status": "active",
+        "flowchart": "https://example.com/dhaka-flowchart.png",
+        "longitude": 90.4125,
+        "latitude": 23.8103
+    },
+    {
+        "region": "Chattogram",
+        "district": "Chattogram",
+        "city": "Chattogram",
+        "covered_area": [
+            "Pahartali",
+            "Kotwali",
+            "Halishahar",
+            "Panchlaish",
+            "Agrabad",
+            "Chandgaon"
+        ],
+        "status": "active",
+        "flowchart": "https://example.com/chattogram-flowchart.png",
+        "longitude": 91.8123,
+        "latitude": 22.3569
+    },
+    {
+        "region": "Sylhet",
+        "district": "Sylhet",
+        "city": "Sylhet",
+        "covered_area": [
+            "Zindabazar",
+            "Ambarkhana",
+            "Dargah Gate",
+            "South Surma",
+            "Subid Bazar",
+            "Tilagor"
+        ],
+        "status": "active",
+        "flowchart": "https://example.com/sylhet-flowchart.png",
+        "longitude": 91.8662,
+        "latitude": 24.8949
+    },
+    {
+        "region": "Rangpur",
+        "district": "Rangpur",
+        "city": "Rangpur",
+        "covered_area": [
+            "Jahaj Company",
+            "Pairaband",
+            "Mahiganj",
+            "Satmatha",
+            "Lalbagh"
+        ],
+        "status": "active",
+        "flowchart": "https://example.com/rangpur-flowchart.png",
+        "longitude": 89.2752,
+        "latitude": 25.746
+    },
+    {
+        "region": "Khulna",
+        "district": "Khulna",
+        "city": "Khulna",
+        "covered_area": [
+            "Sonadanga",
+            "Khalishpur",
+            "Daulatpur",
+            "Shib Bari",
+            "Boyra"
+        ],
+        "status": "active",
+        "flowchart": "https://example.com/khulna-flowchart.png",
+        "longitude": 89.5672,
+        "latitude": 22.8456
+    },
+    {
+        "region": "Rajshahi",
+        "district": "Rajshahi",
+        "city": "Rajshahi",
+        "covered_area": [
+            "Boalia",
+            "Rajpara",
+            "Motihar",
+            "Shah Makhdum",
+            "Paba"
+        ],
+        "status": "active",
+        "flowchart": "https://example.com/rajshahi-flowchart.png",
+        "longitude": 88.6087,
+        "latitude": 24.3745
+    },
+    {
+        "region": "Barisal",
+        "district": "Barisal",
+        "city": "Barisal",
+        "covered_area": [
+            "Band Road",
+            "Cox’s Road",
+            "Kawnia",
+            "Rupatali",
+            "Nathullabad"
+        ],
+        "status": "active",
+        "flowchart": "https://example.com/barisal-flowchart.png",
+        "longitude": 90.3667,
+        "latitude": 22.7
+    },
+    {
+        "region": "Mymensingh",
+        "district": "Mymensingh",
+        "city": "Mymensingh",
+        "covered_area": [
+            "Trishal",
+            "Muktagachha",
+            "Bhaluka",
+            "Phulpur",
+            "Haluaghat"
+        ],
+        "status": "active",
+        "flowchart": "https://example.com/mymensingh-flowchart.png",
+        "longitude": 90.3987,
+        "latitude": 24.7539
+    }
+]

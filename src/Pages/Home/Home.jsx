@@ -4,6 +4,7 @@ import { ScrollRestoration } from 'react-router';
 import CompanyMarquee from '../../Components/CompanyMarquee/CompanyMarquee';
 import HowWeStartJourney from '../../Components/HowWeStartJourney/HowWeStartJourney';
 import BecomeInstructorSection from '../../Components/BecomeInstructorSection/BecomeInstructorSection';
+import OurHeadquater from '../../Components/OurHeadquater/OurHeadquater';
 
 const Home = () => {
     return (
@@ -12,6 +13,7 @@ const Home = () => {
             <HowWeStartJourney></HowWeStartJourney>
             <BecomeInstructorSection></BecomeInstructorSection>
             <CompanyMarquee></CompanyMarquee>
+            <OurHeadquater></OurHeadquater>
             <ScrollRestoration></ScrollRestoration>
         </div>
     );
