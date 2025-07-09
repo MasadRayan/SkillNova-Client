@@ -8,7 +8,7 @@ import Logo from '../Logo/Logo';
 const Footer = () => {
     return (
         <footer className=" text-base-content pt-10">
-            <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div className=" mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
 
                 {/* Logo & Description */}
                 <div>
