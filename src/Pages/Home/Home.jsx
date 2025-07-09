@@ -1,9 +1,12 @@
 import React from 'react';
+import Banner from '../../Components/Banner/Banner';
+import { ScrollRestoration } from 'react-router';
 
 const Home = () => {
     return (
         <div>
-            <h2>hiiii</h2>
+            <Banner></Banner>
+            <ScrollRestoration></ScrollRestoration>
         </div>
     );
 };

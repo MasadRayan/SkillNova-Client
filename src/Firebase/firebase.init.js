@@ -3,12 +3,12 @@ import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBVSw6rpPMgJbRyTqayFnoftrfPVlyx26Q",
-  authDomain: "skill-nova-app.firebaseapp.com",
-  projectId: "skill-nova-app",
-  storageBucket: "skill-nova-app.firebasestorage.app",
-  messagingSenderId: "936242865963",
-  appId: "1:936242865963:web:10a45336d5d80a68d3476e"
+  apiKey: import.meta.env.VITE_apiKey,
+  authDomain: import.meta.env.VITE_authDomain,
+  projectId: import.meta.env.VITE_projectId,
+  storageBucket: import.meta.env.VITE_storageBucket,
+  messagingSenderId: import.meta.env.VITE_messagingSenderId,
+  appId: import.meta.env.VITE_appId,
 };
 
 // Initialize Firebase
