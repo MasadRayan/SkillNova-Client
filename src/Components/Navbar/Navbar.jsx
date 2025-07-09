@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router';
 import { FiMenu, FiX } from 'react-icons/fi';
-import useAuth from '../../Hooks/useAuth';
-import Logo from '../Logo/Logo';
+// import Logo from '../Logo/Logo';
+import useAuth from '../../Hooks/useAuth'
+import ThemeToggle from '../ThemeToggle/ThemeToggle';
 
 const Navbar = () => {
     const { user, logOut } = useAuth();
@@ -11,16 +12,9 @@ const Navbar = () => {
 
     const links = (
         <>
-            <NavLink className='hover:bg-[#CAEB66] px-3 py-2 hover:rounded-lg block' to={'/'}>Home</NavLink>
-            <NavLink className='hover:bg-[#CAEB66] px-3 py-2 hover:rounded-lg block' to={'/sendParcel'}>Send a Parcel</NavLink>
-            <NavLink className='hover:bg-[#CAEB66] px-3 py-2 hover:rounded-lg block' to={'/coverage'}>Coverage</NavLink>
-            {
-                user && <>
-                    <NavLink className='hover:bg-[#CAEB66] px-3 py-2 hover:rounded-lg block' to={'/dashboard'}>Dashboard</NavLink>
-                </>
-            }
-            <NavLink className='hover:bg-[#CAEB66] px-3 py-2 hover:rounded-lg block' to={'/beARider'}>Be a Rider</NavLink>
-            <NavLink className='hover:bg-[#CAEB66] px-3 py-2 hover:rounded-lg block' to={'/about'}>About Us</NavLink>
+            <NavLink className='hover:bg-[#07A698] px-3 py-2 hover:rounded-lg block hover:text-white' to={'/'}>Home</NavLink>
+            <NavLink className='hover:bg-[#07A698] px-3 py-2 hover:rounded-lg block hover:text-white' to={'/sendParcel'}>Send a Parcel</NavLink>
+            <NavLink className='hover:bg-[#07A698] px-3 py-2 hover:rounded-lg block hover:text-white' to={'/coverage'}>Coverage</NavLink>
         </>
     );
 
@@ -34,7 +28,7 @@ const Navbar = () => {
                 <button className="lg:hidden text-2xl" onClick={toggleDrawer}>
                     {isDrawerOpen ? <FiX /> : <FiMenu />}
                 </button>
-                <Logo></Logo>
+                {/* <Logo></Logo> */}
             </div>
 
             <div className="hidden lg:flex flex-1 justify-center">
@@ -44,6 +38,7 @@ const Navbar = () => {
             </div>
 
             <div className="flex items-center gap-3">
+                <ThemeToggle></ThemeToggle>
                 {user ? (
                     <div className="flex items-center gap-3">
                         <div className="relative group">
@@ -57,18 +52,18 @@ const Navbar = () => {
                                 {user.displayName}
                             </div>
                         </div>
-                        <button onClick={handleLogOut} className="btn bg-[#CAEB66]">Log Out</button>
+                        <button onClick={handleLogOut} className="btn bg-[#07A698]">Log Out</button>
                     </div>
                 ) : (
                     <div className="hidden md:flex gap-2">
-                        <Link to="/login" className="btn bg-[#CAEB66]">Login</Link>
-                        <Link to="/register" className="btn btn-outline btn-info">Register</Link>
+                        <Link to="/login" className="btn bg-[#07A698] text-white">Login</Link>
+                        <Link to="/register" className="btn btn-outline btn-success">Register</Link>
                     </div>
                 )}
 
                 {!user && (
                     <div className="flex md:hidden">
-                        <Link to="/login" className="btn bg-[#CAEB66]">Login</Link>
+                        <Link to="/login" className="btn bg-[#07A698]">Login</Link>
                     </div>
                 )}
             </div>

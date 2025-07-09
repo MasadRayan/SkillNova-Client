@@ -1,10 +1,11 @@
 import React from 'react';
+import Navbar from '../Components/Navbar/Navbar';
 
 const RootLayout = () => {
     return (
         <div>
-            <h2>hiii</h2>
-            <button className='btn btn-primary'>HI</button>
+            <Navbar></Navbar>
+            
         </div>
     );
 };
