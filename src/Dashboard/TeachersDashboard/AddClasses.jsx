@@ -47,8 +47,7 @@ const AddClasses = () => {
             Swal.fire("Success", "Class added successfully!", "success");
             reset();
             setImageUrl('');
-            // navigate('/dashboard/myClasses');
-            navigate('/')
+            navigate('/dashboard/myClasses');
         },
         onError: () => {
             Swal.fire("Error", "Failed to add class.", "error");
@@ -71,6 +70,7 @@ const AddClasses = () => {
             category: data.category,
             teacherPhoto: user.photoURL,
             status: 'pending',
+            rating: 0,
             createdAt: new Date()
         };
 

@@ -16,6 +16,9 @@ import AllUsers from "../Dashboard/AdminDashboard/AllUsers";
 import TeacherRoute from "../Routes/TeacherRoute";
 import AddClasses from "../Dashboard/TeachersDashboard/AddClasses";
 import Profile from "../Dashboard/Profile";
+import MyClasses from "../Dashboard/TeachersDashboard/MyClasses";
+import PageDetailsPrivate from "../Components/PageDetailsPrivate/PageDetailsPrivate";
+import Loading from "../Components/Loading/Loading";
 
 export const router  = createBrowserRouter([
     {
@@ -85,6 +88,23 @@ export const router  = createBrowserRouter([
                     <AddClasses></AddClasses>
                 </TeacherRoute>
             },
+            {
+                path: 'myClasses',
+                element: <TeacherRoute>
+                    <MyClasses></MyClasses>
+                </TeacherRoute>
+            },
+            {
+                path: 'my-class/:id',
+                element: <PageDetailsPrivate></PageDetailsPrivate>
+                
+            },
+            {
+                path: '/updateClass/:id',
+                element: <TeacherRoute>
+                    
+                </TeacherRoute>
+            }
         ]
     }
 ])
