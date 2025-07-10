@@ -50,6 +50,7 @@ const Login = () => {
                 const userInfo = {
                     email: user.email,
                     displayName: user.displayName,
+                    photoURL: user.photoURL, 
                     role: 'student',
                     createdAt: new Date().toISOString(),
                     lastLogin: new Date().toISOString()

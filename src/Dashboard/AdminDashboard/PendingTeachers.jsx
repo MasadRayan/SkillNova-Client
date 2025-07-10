@@ -23,9 +23,9 @@ const PendingTeachers = () => {
 
     const updateStatus = async (id, email, status) => {
         try {
-            // Confirm action
+            // Step 1: Confirmation popup
             const result = await Swal.fire({
-                title: 'Are you sure?',
+                title: `Are you sure?`,
                 text: `You are about to ${status} this teacher.`,
                 icon: 'warning',
                 showCancelButton: true,
@@ -36,37 +36,30 @@ const PendingTeachers = () => {
             });
 
             if (result.isConfirmed) {
-                if (status === "rejected") {
-                    const deleteRes = await axiosSecure.delete(`/teachers/${email}`);
+                // Step 2: Proceed with the update
+                const res = await axiosSecure.patch(`/teachers/${id}/status`, { status });
 
-                    if (deleteRes.data.deletedCount === 1) {
-                        await axiosSecure.patch(`/users/role/${email}`, { role: "student" });
-                        Swal.fire("Rejected!", "Teacher request has been rejected.", "info");
-                        refetch();
-                    } else {
-                        Swal.fire("Error", "Failed to delete teacher request.", "error");
-                    }
-                } else {
-                    const res = await axiosSecure.patch(`/teachers/${id}/status`, { status });
+                if (res.data.modifiedCount > 0) {
+                    const newRole = status === "approved" ? "teacher" : "student";
+                    await axiosSecure.patch(`/users/role/${email}`, { role: newRole });
 
-                    if (res.data.modifiedCount > 0) {
-                        const newRole = status === "approved" ? "teacher" : "student";
-                        await axiosSecure.patch(`/users/role/${email}`, { role: newRole });
-
-                        Swal.fire(
-                            status === "approved" ? "Approved!" : "Updated!",
-                            `Teacher has been ${status}.`,
-                            status === "approved" ? "success" : "info"
-                        );
-                        refetch();
-                    }
+                    Swal.fire(
+                        status === "approved" ? "Approved!" : "Rejected!",
+                        `Teacher has been ${status} and user role set to ${newRole}.`,
+                        status === "approved" ? "success" : "info"
+                    );
+                    refetch();
                 }
+            } else {
+                // User cancelled, optionally do nothing or show cancel message
+                // Swal.fire('Cancelled', 'No changes were made', 'info');
             }
         } catch (error) {
             console.error("Update error:", error);
             Swal.fire("Error", "Something went wrong.", "error");
         }
     };
+
 
     if (isLoading) {
         return <Loading />;

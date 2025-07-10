@@ -35,6 +35,7 @@ const Register = () => {
                 const userInfo = {
                     email: data.email,
                     displayName: data.name,
+                    photoURL: profilePic,
                     role: 'student',
                     createdAt: new Date().toISOString(),
                     lastLogin: new Date().toISOString()
@@ -74,6 +75,7 @@ const Register = () => {
                     email: user.email,
                     displayName: user.displayName,
                     role: 'student',
+                    photoURL: user.photoURL, 
                     createdAt: new Date().toISOString(),
                     lastLogin: new Date().toISOString()
                 }

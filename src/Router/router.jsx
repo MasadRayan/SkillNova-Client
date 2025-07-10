@@ -12,6 +12,7 @@ import DashboardHome from "../Pages/DashboardHome/DashboardHome";
 import Forbidden from "../Components/Forbidden/Forbidden";
 import AdminRoute from "../Routes/AdminRoute";
 import PendingTeachers from "../Dashboard/AdminDashboard/PendingTeachers";
+import AllUsers from "../Dashboard/AdminDashboard/AllUsers";
 
 export const router  = createBrowserRouter([
     {
@@ -60,6 +61,12 @@ export const router  = createBrowserRouter([
                 path: 'teacherRequests',
                 element: <AdminRoute>
                     <PendingTeachers></PendingTeachers>
+                </AdminRoute>
+            },
+            {
+                path: 'users',
+                element: <AdminRoute>
+                    <AllUsers></AllUsers>
                 </AdminRoute>
             }
         ]
