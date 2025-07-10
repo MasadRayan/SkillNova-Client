@@ -13,6 +13,9 @@ import Forbidden from "../Components/Forbidden/Forbidden";
 import AdminRoute from "../Routes/AdminRoute";
 import PendingTeachers from "../Dashboard/AdminDashboard/PendingTeachers";
 import AllUsers from "../Dashboard/AdminDashboard/AllUsers";
+import TeacherRoute from "../Routes/TeacherRoute";
+import AddClasses from "../Dashboard/TeachersDashboard/AddClasses";
+import Profile from "../Dashboard/Profile";
 
 export const router  = createBrowserRouter([
     {
@@ -58,6 +61,11 @@ export const router  = createBrowserRouter([
                 Component: DashboardHome
             },
             {
+                path: 'profile',
+                Component: Profile,
+            },
+            // Admin Route
+            {
                 path: 'teacherRequests',
                 element: <AdminRoute>
                     <PendingTeachers></PendingTeachers>
@@ -68,7 +76,15 @@ export const router  = createBrowserRouter([
                 element: <AdminRoute>
                     <AllUsers></AllUsers>
                 </AdminRoute>
-            }
+            },
+
+            // teacher route
+            {
+                path: 'addClass',
+                element: <TeacherRoute>
+                    <AddClasses></AddClasses>
+                </TeacherRoute>
+            },
         ]
     }
 ])

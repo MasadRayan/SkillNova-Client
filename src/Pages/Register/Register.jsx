@@ -99,7 +99,7 @@ const Register = () => {
         const imageURL = `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_image_upload}`
 
         const res = await axios.post(imageURL, formData)
-        console.log(res.data.data.url);
+       
         setProfilePic(res.data.data.url);
     }
 
