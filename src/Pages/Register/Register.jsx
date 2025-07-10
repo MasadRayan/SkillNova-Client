@@ -75,7 +75,7 @@ const Register = () => {
                     email: user.email,
                     displayName: user.displayName,
                     role: 'student',
-                    photoURL: user.photoURL, 
+                    photoURL: user.photoURL,
                     createdAt: new Date().toISOString(),
                     lastLogin: new Date().toISOString()
                 }
@@ -93,15 +93,26 @@ const Register = () => {
 
     const handleImageUpload = async (e) => {
         const image = e.target.files[0];
+
+        if (!image) return;
+
         const formData = new FormData();
-        formData.append('image', image);
+        formData.append('file', image);
+        formData.append('upload_preset', import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET);
+        formData.append('cloud_name', import.meta.env.VITE_CLOUDINARY_CLOUD_NAME);
 
-        const imageURL = `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_image_upload}`
+        try {
+            const res = await axios.post(
+                `https://api.cloudinary.com/v1_1/${import.meta.env.VITE_CLOUDINARY_CLOUD_NAME}/image/upload`,
+                formData
+            );
 
-        const res = await axios.post(imageURL, formData)
-       
-        setProfilePic(res.data.data.url);
-    }
+            console.log('Uploaded image URL:', res.data.secure_url);
+            setProfilePic(res.data.secure_url); // 👈 set your state here
+        } catch (error) {
+            console.error("Cloudinary upload failed:", error);
+        }
+    };
 
     return (
         <div className='flex justify-center items-center flex-col lg:flex-row-reverse my-10 gap-10'>

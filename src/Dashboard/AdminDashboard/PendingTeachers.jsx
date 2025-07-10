@@ -25,7 +25,7 @@ const PendingTeachers = () => {
         try {
             // Step 1: Confirmation popup
             const result = await Swal.fire({
-                title: `Are you sure?`,
+                title: 'Are you sure?',
                 text: `You are about to ${status} this teacher.`,
                 icon: 'warning',
                 showCancelButton: true,

@@ -3,7 +3,8 @@ import useAuth from '../Hooks/useAuth';
 import useUserRole from '../Hooks/useUserRole';
 import Loading from '../Components/Loading/Loading';
 import { motion } from 'framer-motion';
-import { FiMail, FiUser, FiShield } from 'react-icons/fi';
+import { FiMail, FiUser, FiShield, FiCheckCircle, FiBook } from 'react-icons/fi';
+import { FaClock } from 'react-icons/fa';
 
 const Profile = () => {
     const { user, loading } = useAuth();
@@ -33,8 +34,13 @@ const Profile = () => {
                     <FiUser /> {user.displayName}
                 </h2>
                 <p className="text-lg flex items-center justify-center gap-2">
-                    <FiShield /> <span className="capitalize">{role}</span>
+                    {role === 'admin' && <FiShield className="text-[#07A698]" />}
+                    {role === 'teacher' && <FiUser className="text-[#07A698]" />}
+                    {role === 'student' && <FiBook className="text-[#07A698]" />}
+                    {role === 'pending' && <FaClock className="text-[#07A698]"/>}
+                    <span className="capitalize">{role}</span>
                 </p>
+
                 <p className="text-lg flex items-center justify-center gap-2">
                     <FiMail /> {user.email}
                 </p>

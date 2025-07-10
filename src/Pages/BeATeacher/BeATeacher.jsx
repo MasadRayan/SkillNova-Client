@@ -20,8 +20,7 @@ const BeATeacher = () => {
         mutationFn: async (data) => {
             const teacherRes = await axiosSecure.post("/teachers", data);
             if (teacherRes.data.insertedId) {
-                // update user role
-                await axiosInstance.patch(`/users/role/${user.email}`, { role: "pending" });
+                // 
             }
             return teacherRes;
         },

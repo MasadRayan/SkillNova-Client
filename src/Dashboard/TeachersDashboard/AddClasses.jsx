@@ -10,23 +10,33 @@ import axios from 'axios';
 const AddClasses = () => {
     const { user } = useAuth();
     const axiosSecure = useAxiosSecure();
-    
+
     const navigate = useNavigate();
     const { register, handleSubmit, reset } = useForm();
     const [imageUrl, setImageUrl] = useState('');
 
     const handleImageUpload = async (e) => {
         const image = e.target.files[0];
+
+        if (!image) return;
+
         const formData = new FormData();
-        formData.append('image', image);
+        formData.append('file', image);
+        formData.append('upload_preset', import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET);
+        formData.append('cloud_name', import.meta.env.VITE_CLOUDINARY_CLOUD_NAME);
 
-        const imageURL = `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_image_upload}`;
+        try {
+            const res = await axios.post(
+                `https://api.cloudinary.com/v1_1/${import.meta.env.VITE_CLOUDINARY_CLOUD_NAME}/image/upload`,
+                formData
+            );
 
-        const res = await axios.post(imageURL, formData);
-        console.log(res.data.data.url);
-        setImageUrl(res.data.data.url);
+            console.log('Uploaded image URL:', res.data.secure_url);
+            setImageUrl(res.data.secure_url); 
+        } catch (error) {
+            console.error("Cloudinary upload failed:", error);
+        }
     };
-
     // 📝 mutation to post class data
     const mutation = useMutation({
         mutationFn: async (classData) => {
