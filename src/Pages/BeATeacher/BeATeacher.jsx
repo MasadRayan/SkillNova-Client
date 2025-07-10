@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
-import teacherImage from "../../assets/BeATeacher.jpg"; // change to your image
+import teacherImage from "../../assets/BeATeacher.jpg"; 
 import useAuth from "../../Hooks/useAuth";
 import useAxios from "../../Hooks/useAxios";
 import useAxiosSecure from "../../Hooks/useAxiosSecure";
@@ -15,10 +15,10 @@ const BeATeacher = () => {
 
     const { register, handleSubmit, formState: { errors } } = useForm();
 
-    // Mutation for posting teacher data
+    
     const teacherMutation = useMutation({
         mutationFn: async (data) => {
-            const teacherRes = await axiosInstance.post("/teachers", data);
+            const teacherRes = await axiosSecure.post("/teachers", data);
             if (teacherRes.data.insertedId) {
                 // update user role
                 await axiosInstance.patch(`/users/role/${user.email}`, { role: "pending" });
@@ -56,7 +56,7 @@ const BeATeacher = () => {
         <div className=" mx-auto px-6 py-12 shadow-2xl rounded-3xl my-5">
             <div className="flex flex-col-reverse md:flex-row justify-between items-center gap-10">
 
-                {/* LEFT CONTENT */}
+                
                 <div className="flex-1">
                     <h1 className="text-4xl font-bold mb-4  ">Teach on SkillNova</h1>
                     <p className="mb-8 text-lg max-w-xl">

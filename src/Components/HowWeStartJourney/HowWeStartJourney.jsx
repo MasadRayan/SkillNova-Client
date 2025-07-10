@@ -13,7 +13,7 @@ const HowWeStartJourney = () => {
         <motion.div
           className="overflow-hidden h-11/12 pt-15"
           initial={{ y: 0 }}
-          animate={{ y: [0, -20, 0, 20, 0] }} // goes up, center, down, center
+          animate={{ y: [-20, 20, -20] }} // goes up, center, down, center
           transition={{
             duration: 4,
             repeat: Infinity,
@@ -24,27 +24,25 @@ const HowWeStartJourney = () => {
           <img
             src={image1}
             alt="Students working"
-            className="w-[350px] h-[480px] object-cover rounded-tl-3xl rounded-br-3xl"
+            className="w-[350px] h-[480px] object-cover rounded-tl-4xl rounded-br-4xl"
           />
         </motion.div>
 
-        <div className="flex flex-col gap-4">
-          <motion.div
-            className="overflow-hidden rounded-tr-3xl rounded-bl-3xl"
-            animate={{ y: ["0px", "-20px", "0px", "20px", "0px"] }}
-            transition={{ duration: 6, ease: "easeInOut", repeat: Infinity }}
+        <motion.div className="flex flex-col gap-4" animate={{ y: ["-20px", "20px", "-20px"] }}
+          transition={{ duration: 6, ease: "easeInOut", repeat: Infinity }}>
+          <div
+            className="overflow-hidden rounded-tr-4xl rounded-bl-4xl"
+
           >
             <img src={image2} alt="Group study" className="w-[350px] h-[294px] object-cover" />
-          </motion.div>
+          </div>
+          <div
+            className="overflow-hidden rounded-tl-4xl rounded-br-4xl"
 
-          <motion.div
-            className="overflow-hidden rounded-tl-3xl rounded-br-3xl"
-            animate={{ y: ["0px", "20px", "0px", "-20px", "0px"] }}
-            transition={{ duration: 6, ease: "easeInOut", repeat: Infinity }}
           >
             <img src={image3} alt="Workshop" className="w-[350px] h-[294px] object-cover" />
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </div>
 
       {/* RIGHT CONTENT */}

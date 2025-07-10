@@ -7,6 +7,8 @@ import Register from "../Pages/Register/Register";
 import AllClasses from "../Pages/AllClasses/AllClasses";
 import PrivateRoute from "../Routes/PrivateRoute";
 import BeATeacher from "../Pages/BeATeacher/BeATeacher";
+import DashboardLayout from "../Layouts/DashboardLayout";
+import DashboardHome from "../Pages/DashboardHome/DashboardHome";
 
 export const router  = createBrowserRouter([
     {
@@ -34,6 +36,18 @@ export const router  = createBrowserRouter([
                 element: <PrivateRoute>
                     <BeATeacher></BeATeacher>
                 </PrivateRoute>
+            }
+        ]
+    },
+    {
+        path: '/dashboard',
+        element: <PrivateRoute>
+            <DashboardLayout></DashboardLayout>
+        </PrivateRoute>,
+        children: [
+            {
+                index: true,
+                Component: DashboardHome
             }
         ]
     }
