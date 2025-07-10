@@ -158,6 +158,7 @@ const AddClasses = () => {
                         <option>Graphic Design</option>
                         <option>Business</option>
                         <option>Data Science</option>
+                        <option>Cyber Security</option>
                     </select>
                 </div>
 

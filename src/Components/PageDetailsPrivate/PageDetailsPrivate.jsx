@@ -63,7 +63,7 @@ const PageDetailsPrivate = () => {
 
                         <div className="mt-6">
                             <h3 className="text-xl font-semibold mb-2">Description</h3>
-                            <p className="text-sm leading-relaxed text-gray-700">
+                            <p className="text-sm leading-relaxed ">
                                 {course.description}
                             </p>
                         </div>

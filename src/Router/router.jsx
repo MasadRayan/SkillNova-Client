@@ -19,6 +19,7 @@ import Profile from "../Dashboard/Profile";
 import MyClasses from "../Dashboard/TeachersDashboard/MyClasses";
 import PageDetailsPrivate from "../Components/PageDetailsPrivate/PageDetailsPrivate";
 import Loading from "../Components/Loading/Loading";
+import ClassUpdate from "../Components/ClassUpdate/ClassUpdate";
 
 export const router  = createBrowserRouter([
     {
@@ -100,9 +101,9 @@ export const router  = createBrowserRouter([
                 
             },
             {
-                path: '/updateClass/:id',
+                path: 'updateClass/:id',
                 element: <TeacherRoute>
-                    
+                    <ClassUpdate></ClassUpdate>
                 </TeacherRoute>
             }
         ]

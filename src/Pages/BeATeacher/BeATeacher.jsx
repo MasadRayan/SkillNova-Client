@@ -127,7 +127,7 @@ const BeATeacher = () => {
 
                 {/* RIGHT IMAGE */}
                 <div className="flex-1">
-                    <img src={teacherImage} alt="teach on SkillNova" className="w-full max-w-lg mx-auto" />
+                    <img src={teacherImage} alt="teach on SkillNova" className="w-full max-w-lg mx-auto rounded-3xl" />
                 </div>
             </div>
             <ScrollRestoration></ScrollRestoration>
