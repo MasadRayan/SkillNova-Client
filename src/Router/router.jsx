@@ -48,6 +48,10 @@ export const router  = createBrowserRouter([
             {
                 index: true,
                 Component: DashboardHome
+            },
+            {
+                path: 'teacherRequests',
+                Component: ''
             }
         ]
     }
