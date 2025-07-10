@@ -9,6 +9,9 @@ import PrivateRoute from "../Routes/PrivateRoute";
 import BeATeacher from "../Pages/BeATeacher/BeATeacher";
 import DashboardLayout from "../Layouts/DashboardLayout";
 import DashboardHome from "../Pages/DashboardHome/DashboardHome";
+import Forbidden from "../Components/Forbidden/Forbidden";
+import AdminRoute from "../Routes/AdminRoute";
+import PendingTeachers from "../Dashboard/AdminDashboard/PendingTeachers";
 
 export const router  = createBrowserRouter([
     {
@@ -36,6 +39,10 @@ export const router  = createBrowserRouter([
                 element: <PrivateRoute>
                     <BeATeacher></BeATeacher>
                 </PrivateRoute>
+            },
+            {
+                path: 'forbidden',
+                Component: Forbidden
             }
         ]
     },
@@ -51,7 +58,9 @@ export const router  = createBrowserRouter([
             },
             {
                 path: 'teacherRequests',
-                Component: ''
+                element: <AdminRoute>
+                    <PendingTeachers></PendingTeachers>
+                </AdminRoute>
             }
         ]
     }
