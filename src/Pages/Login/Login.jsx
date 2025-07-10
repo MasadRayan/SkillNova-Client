@@ -14,6 +14,7 @@ const Login = () => {
     const location = useLocation();
     const navigate = useNavigate()
     const axiosInstance = useAxios()
+     const from = location.state?.from || '/';
 
 
     const { register,
@@ -30,7 +31,7 @@ const Login = () => {
                 const user = userCredential.user;
                 setUser(user);
                 toast.success("You have successfully logged in")
-                navigate(location.state?.from?.pathname || '/');
+                navigate(from);
 
             })
             .catch((error) => {
@@ -54,7 +55,7 @@ const Login = () => {
                     lastLogin: new Date().toISOString()
                 }
                 const userRes = await axiosInstance.post('/users', userInfo);
-                navigate(location.state?.from?.pathname || '/');
+                navigate(from);
             })
             .catch((error) => {
                 const errorMessage = error.message;

@@ -11,12 +11,13 @@ import useAuth from '../../Hooks/useAuth';
 
 
 const Register = () => {
-    const { createUser, signImWithGoogle,setUser,  updateUser } = useAuth();
+    const { createUser, signImWithGoogle, setUser, updateUser } = useAuth();
     const location = useLocation();
     const navigate = useNavigate();
     const [profilePic, setProfilePic] = useState('')
-    const axiosInstance = useAxios()
-    
+    const axiosInstance = useAxios();
+    const from = location.state?.from || '/';
+
     const { register,
         handleSubmit,
         reset,
@@ -49,9 +50,9 @@ const Register = () => {
                 }
                 updateUser(userProfile)
                     .then(() => {
-                        setUser({...user, displayName: data.name, photoURL: profilePic})
+                        setUser({ ...user, displayName: data.name, photoURL: profilePic })
                         toast.success("Your Profile has been created")
-                        navigate(location.state?.from?.pathname || '/');
+                        navigate(from);
                     })
             })
             .catch((error) => {
@@ -78,7 +79,7 @@ const Register = () => {
                 }
                 const userRes = await axiosInstance.post('/users', userInfo);
 
-                navigate(location.state?.from?.pathname || '/');
+                navigate(from);
                 toast.success("Your Profile has been created")
             })
             .catch((error) => {

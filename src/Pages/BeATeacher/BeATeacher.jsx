@@ -1,9 +1,137 @@
-import React from 'react';
+import { useForm } from "react-hook-form";
+import { useMutation } from "@tanstack/react-query";
+import teacherImage from "../../assets/BeATeacher.jpg"; // change to your image
+import useAuth from "../../Hooks/useAuth";
+import useAxios from "../../Hooks/useAxios";
+import useAxiosSecure from "../../Hooks/useAxiosSecure";
+import Swal from "sweetalert2";
+import { ScrollRestoration, useNavigate } from "react-router";
 
 const BeATeacher = () => {
+    const { user } = useAuth();
+    const navigate = useNavigate();
+    const axiosInstance = useAxios();
+    const axiosSecure = useAxiosSecure()
+
+    const { register, handleSubmit, formState: { errors } } = useForm();
+
+    // Mutation for posting teacher data
+    const teacherMutation = useMutation({
+        mutationFn: async (data) => {
+            const teacherRes = await axiosInstance.post("/teachers", data);
+            if (teacherRes.data.insertedId) {
+                // update user role
+                await axiosInstance.patch(`/users/role/${user.email}`, { role: "pending" });
+            }
+            return teacherRes;
+        },
+        onSuccess: () => {
+            Swal.fire({
+                icon: "success",
+                title: "Application submitted successfully!",
+                showConfirmButton: false,
+                timer: 2000,
+                timerProgressBar: true,
+            });
+            navigate("/"); // or wherever
+        },
+        onError: () => {
+            toast.error("Something went wrong. Please try again.");
+        }
+    });
+
+    const onSubmit = (data) => {
+        const teacherData = {
+            name: user.displayName,
+            photo: user.photoURL,
+            email: user.email,
+            experience: data.experience,
+            title: data.title,
+            category: data.category
+        };
+        teacherMutation.mutate(teacherData);
+    };
+
     return (
-        <div>
-            
+        <div className=" mx-auto px-6 py-12 shadow-2xl rounded-3xl my-5">
+            <div className="flex flex-col-reverse md:flex-row justify-between items-center gap-10">
+
+                {/* LEFT CONTENT */}
+                <div className="flex-1">
+                    <h1 className="text-4xl font-bold mb-4  ">Teach on SkillNova</h1>
+                    <p className="mb-8 text-lg max-w-xl">
+                        Share your expertise with thousands of eager learners. Create courses, manage assignments,
+                        and grow your teaching career on SkillNova.
+                    </p>
+
+                    <h2 className="text-2xl font-semibold mb-6  ">Apply to become a teacher</h2>
+
+                    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                            <div>
+                                <label className="block mb-1 text-sm font-medium">Your Name</label>
+                                <input defaultValue={user.displayName}
+                                    {...register("name", { required: "Name is required" })}
+                                    className="input input-bordered w-full" />
+                                {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>}
+                            </div>
+
+                            <div>
+                                <label className="block mb-1 text-sm font-medium">Your Email</label>
+                                <input type="email" defaultValue={user.email}
+                                    readOnly
+                                    className="input input-bordered w-full" />
+                            </div>
+
+                            <div>
+                                <label className="block mb-1 text-sm font-medium">Experience Level</label>
+                                <select {...register("experience", { required: "Experience is required" })}
+                                    className="select select-bordered w-full">
+                                    <option value="">Select experience</option>
+                                    <option value="Beginner">Beginner</option>
+                                    <option value="Mid-level">Mid-level</option>
+                                    <option value="Experienced">Experienced</option>
+                                </select>
+                                {errors.experience && <p className="text-red-500 text-sm mt-1">{errors.experience.message}</p>}
+                            </div>
+
+                            <div>
+                                <label className="block mb-1 text-sm font-medium">Category</label>
+                                <select {...register("category", { required: "Category is required" })}
+                                    className="select select-bordered w-full">
+                                    <option value="">Select category</option>
+                                    <option value="Web Development">Web Development</option>
+                                    <option value="Digital Marketing">Digital Marketing</option>
+                                    <option value="Graphic Design">Graphic Design</option>
+                                    <option value="Data Science">Data Science</option>
+                                    <option value="Business & Management">Business & Management</option>
+                                </select>
+                                {errors.category && <p className="text-red-500 text-sm mt-1">{errors.category.message}</p>}
+                            </div>
+
+                            <div className="md:col-span-2">
+                                <label className="block mb-1 text-sm font-medium">Teaching Title</label>
+                                <input {...register("title", { required: "Title is required" })}
+                                    placeholder="e.g. Senior Web Developer"
+                                    className="input input-bordered w-full" />
+                                {errors.title && <p className="text-red-500 text-sm mt-1">{errors.title.message}</p>}
+                            </div>
+                        </div>
+
+                        <button type="submit"
+                            className="btn w-full mt-2 bg-[#07A698] hover:bg-[#06887b] text-white">
+                            Submit for Review
+                        </button>
+                    </form>
+                </div>
+
+                {/* RIGHT IMAGE */}
+                <div className="flex-1">
+                    <img src={teacherImage} alt="teach on SkillNova" className="w-full max-w-lg mx-auto" />
+                </div>
+            </div>
+            <ScrollRestoration></ScrollRestoration>
         </div>
     );
 };
