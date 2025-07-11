@@ -51,7 +51,7 @@ const MyClasses = () => {
     };
 
     const handleDetails = (id) => {
-        navigate(`/dashboard/my-class/${id}`);
+        // navigate(`/dashboard/my-class/${id}`);
     }
     const handleUpdate = (id) => {
         navigate(`/dashboard/updateClass/${id}`)

@@ -52,7 +52,12 @@ export const router  = createBrowserRouter([
             {
                 path: 'forbidden',
                 Component: Forbidden
-            }
+            },
+            {
+                path: 'my-class/:id',
+                element: <PageDetailsPrivate></PageDetailsPrivate>
+                
+            },
         ]
     },
     {
@@ -101,11 +106,6 @@ export const router  = createBrowserRouter([
                 element: <TeacherRoute>
                     <MyClasses></MyClasses>
                 </TeacherRoute>
-            },
-            {
-                path: 'my-class/:id',
-                element: <PageDetailsPrivate></PageDetailsPrivate>
-                
             },
             {
                 path: 'updateClass/:id',

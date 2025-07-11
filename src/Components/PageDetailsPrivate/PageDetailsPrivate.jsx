@@ -1,5 +1,5 @@
 import React from 'react';
-import { useParams } from 'react-router';
+import { ScrollRestoration, useParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { FaUser, FaTag, FaDollarSign, FaClock, FaUsers } from 'react-icons/fa';
 import { motion } from 'framer-motion';
@@ -34,16 +34,9 @@ const PageDetailsPrivate = () => {
                         <img 
                             src={course.image} 
                             alt={course.title} 
-                            className="rounded-xl w-full h-72 object-cover mb-6"
+                            className="rounded-xl w-full h-auto object-cover mb-6"
                         />
-                        <span className={`badge ${course.status === 'approved' 
-                            ? 'bg-green-500 text-white'
-                            : course.status === 'rejected'
-                            ? 'bg-red-500 text-white'
-                            : 'bg-yellow-500 text-white'
-                        }`}>
-                            {course.status}
-                        </span>
+                        
 
                         <h2 className="text-3xl font-bold mt-4">{course.title}</h2>
                         <div className="flex items-center gap-4 mt-2 text-sm">
@@ -89,9 +82,12 @@ const PageDetailsPrivate = () => {
                             <div className='divider'></div>
                             <p className='py-2'><FaDollarSign className="inline text-[#07A698] mr-2" /> Fee: ${course.price}</p>
                         </div>
+                        <button className='btn bg-[#07A698] w-full mt-5'>Pay ${course.price}</button>
                     </div>
+
                 </motion.div>
             </div>
+            <ScrollRestoration></ScrollRestoration>
         </div>
     );
 };

@@ -14,7 +14,8 @@ const Login = () => {
     const location = useLocation();
     const navigate = useNavigate()
     const axiosInstance = useAxios()
-     const from = location.state?.from || '/';
+    const from = location.state?.from || '/';
+    const [errorMsg, setErrormsg] = useState('');
 
 
     const { register,
@@ -24,6 +25,8 @@ const Login = () => {
     } = useForm();
     const [showPass, setShowPass] = useState(false);
 
+
+    // setErrormsg('')
     const onSubmit = data => {
         const { email, password } = data;
         loginUser(email, password)
@@ -35,8 +38,9 @@ const Login = () => {
 
             })
             .catch((error) => {
+                
                 const errorMessage = error.message;
-
+                setErrormsg(errorMessage);
             });
     }
     useEffect(() => {
@@ -50,7 +54,7 @@ const Login = () => {
                 const userInfo = {
                     email: user.email,
                     displayName: user.displayName,
-                    photoURL: user.photoURL, 
+                    photoURL: user.photoURL,
                     role: 'student',
                     createdAt: new Date().toISOString(),
                     lastLogin: new Date().toISOString()
@@ -60,7 +64,7 @@ const Login = () => {
             })
             .catch((error) => {
                 const errorMessage = error.message;
-
+                setErrormsg(errorMessage);
             });
     }
 
@@ -107,6 +111,9 @@ const Login = () => {
                         {errors.password?.type === "minLength" && (
                             <p className='text-red-400'>Password must be at least 6 characters long</p>
                         )}
+                        {
+                            errorMsg && errorMsg =='Firebase: Error (auth/invalid-credential).' &&<p className='text-red-400'>You have entered Wrong Password</p>
+                        }
 
 
                         <div><a className="link link-hover">Forgot password?</a></div>

@@ -16,7 +16,6 @@ const AllAdminClass = () => {
             return res.data;
         }
     });
-    console.log(page);
 
     const handleStatusUpdate = async (id, status) => {
         try {
