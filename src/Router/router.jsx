@@ -20,6 +20,7 @@ import MyClasses from "../Dashboard/TeachersDashboard/MyClasses";
 import PageDetailsPrivate from "../Components/PageDetailsPrivate/PageDetailsPrivate";
 import Loading from "../Components/Loading/Loading";
 import ClassUpdate from "../Components/ClassUpdate/ClassUpdate";
+import AllAdminClass from "../Dashboard/AdminDashboard/AllAdminClass";
 
 export const router  = createBrowserRouter([
     {
@@ -79,6 +80,12 @@ export const router  = createBrowserRouter([
                 path: 'users',
                 element: <AdminRoute>
                     <AllUsers></AllUsers>
+                </AdminRoute>
+            },
+            {
+                path: 'allClasses',
+                element: <AdminRoute>
+                    <AllAdminClass></AllAdminClass>
                 </AdminRoute>
             },
 

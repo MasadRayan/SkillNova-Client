@@ -130,7 +130,18 @@ const MyClasses = () => {
                             <div className="mt-4 flex justify-between gap-2">
                                 <button onClick={() => handleUpdate(classItem._id)} className="btn btn-sm bg-[#07A698] hover:bg-[#068a82] text-white flex-1">Update</button>
                                 <button onClick={() => handleDelete(classItem._id)} className="btn btn-sm btn-error flex-1">Delete</button>
-                                <button onClick={() => handleDetails(classItem._id)} className="btn btn-sm btn-outline flex-1">See Details</button>
+                                <button
+                                    onClick={() => handleDetails(classItem._id)}
+                                    disabled={classItem.status !== 'approved'}
+                                    className={`btn btn-sm flex-1
+                                            ${classItem.status !== 'approved'
+                                            ? 'btn-disabled cursor-not-allowed opacity-50'
+                                            : 'btn-outline'
+                                        }`
+                                    }
+                                >
+                                    See Details
+                                </button>
                             </div>
                         </div>
                     </motion.div>
