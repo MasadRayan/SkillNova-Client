@@ -119,16 +119,19 @@ const AllUsers = () => {
                     </table>
 
                     <div className="flex justify-center mt-6 space-x-2">
-                        {[...Array(totalPages).keys()].map(num => (
-                            <button
-                                key={num}
-                                onClick={() => setPage(num)}
-                                className={`btn btn-sm ${page === num ? 'btn-primary' : 'btn-outline'}`}
-                            >
-                                {num + 1}
-                            </button>
-                        ))}
+                        {totalPages >= 1 &&
+                            [...Array(totalPages).keys()].map(num => (
+                                <button
+                                    key={num}
+                                    onClick={() => setPage(num)}
+                                    className={`btn btn-sm ${page === num ? 'bg-[#07A698] text-white' : 'btn-outline'}`}
+                                >
+                                    {num + 1}
+                                </button>
+                            ))
+                        }
                     </div>
+
                 </>
             )}
         </div>

@@ -88,7 +88,7 @@ const EnrolledClasses = () => {
 
                                     <div className="mt-4">
                                         <button
-                                            onClick={() => navigate(`/dashboard/class/${classItem._id}`)}
+                                            onClick={() => navigate(`/dashboard/myEnrolledClass/${classItem._id}`)}
                                             className="btn  w-full bg-[#07a698]"
                                         >
                                             Continue
