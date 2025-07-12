@@ -4,17 +4,17 @@ import useUserRole from '../Hooks/useUserRole';
 import Loading from '../Components/Loading/Loading';
 import { Navigate } from 'react-router';
 
-const TeacherRoute = ({children}) => {
+const TeacherRoute = ({ children }) => {
 
-    const {user, loading} = useAuth();
-    const {role, roleLoading} = useUserRole()
+    const { user, loading } = useAuth();
+    const { role, roleLoading } = useUserRole()
 
     if (loading || roleLoading) {
         return <Loading></Loading>
     }
 
     if (!user || role !== 'teacher') {
-         return <Navigate to={'/forbidden'}></Navigate>
+        return <Navigate to={'/forbidden'}></Navigate>
     }
 
     return children;

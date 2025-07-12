@@ -41,7 +41,6 @@ const Register = () => {
                     lastLogin: new Date().toISOString()
                 }
                 const userRes = await axiosInstance.post('/users', userInfo);
-                console.log(userInfo);
 
 
                 // set image in the firebase
@@ -108,7 +107,7 @@ const Register = () => {
             );
 
             console.log('Uploaded image URL:', res.data.secure_url);
-            setProfilePic(res.data.secure_url); // 👈 set your state here
+            setProfilePic(res.data.secure_url); 
         } catch (error) {
             console.error("Cloudinary upload failed:", error);
         }

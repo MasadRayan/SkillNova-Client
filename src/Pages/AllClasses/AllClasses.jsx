@@ -64,6 +64,7 @@ const AllClasses = () => {
                                     <img
                                         src={classItem.teacherPhoto}
                                         alt={classItem.name}
+                                        referrerPolicy='no-referrer'
                                         className="w-10 h-10 rounded-full object-cover"
                                     />
                                     <div>

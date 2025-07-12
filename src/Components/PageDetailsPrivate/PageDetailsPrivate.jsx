@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollRestoration, useParams } from 'react-router';
+import { ScrollRestoration, useNavigate, useParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { FaUser, FaTag, FaDollarSign, FaClock, FaUsers } from 'react-icons/fa';
 import { motion } from 'framer-motion';
@@ -9,6 +9,7 @@ import Loading from '../Loading/Loading';
 const PageDetailsPrivate = () => {
     const { id } = useParams();
     const axiosSecure = useAxiosSecure();
+    const navigate = useNavigate()
 
     const { data: course, isLoading } = useQuery({
         queryKey: ['classDetails', id],
@@ -19,6 +20,10 @@ const PageDetailsPrivate = () => {
     });
 
     if (isLoading) return <Loading />;
+
+    const handlePayment = (id) => {
+        navigate(`/dashboard/payment/${id}`);
+    }
 
     return (
         <div className="container mx-auto p-4 md:p-8 ">
@@ -74,15 +79,15 @@ const PageDetailsPrivate = () => {
 
                         <div className="space-y-2 text-sm">
                             <p className='text-center text-3xl mb-5 font-bold'>Course Details</p>
-                            <p className='py-2'><FaUser className="inline text-[#07A698] mr-2" /> Instructor: {course.name}</p>
+                            <p className='py-2 text-lg font-semibold'><FaUser className="inline text-[#07A698] mr-2" /> Instructor: {course.name}</p>
                             <div className='divider'></div>
-                            <p className='py-2'><FaUsers className="inline text-[#07A698] mr-2" /> Enrolled: {course.totalEnrollment}</p>
+                            <p className='py-2 text-lg font-semibold'><FaUsers className="inline text-[#07A698] mr-2" /> Enrolled: {course.totalEnrollment}</p>
                             <div className='divider'></div>
-                            <p className='py-2'><FaTag className="inline text-[#07A698] mr-2" /> Category: {course.category}</p>
+                            <p className='py-2 text-lg font-semibold'><FaTag className="inline text-[#07A698] mr-2" /> Category: {course.category}</p>
                             <div className='divider'></div>
-                            <p className='py-2'><FaDollarSign className="inline text-[#07A698] mr-2" /> Fee: ${course.price}</p>
+                            <p className='py-2 text-lg font-semibold'><FaDollarSign className="inline text-[#07A698] mr-2" /> Fee: ${course.price}</p>
                         </div>
-                        <button className='btn bg-[#07A698] w-full mt-5'>Pay ${course.price}</button>
+                        <button onClick={() => handlePayment(course._id)} className='btn bg-[#07A698] w-full mt-5'>Pay ${course.price}</button>
                     </div>
 
                 </motion.div>

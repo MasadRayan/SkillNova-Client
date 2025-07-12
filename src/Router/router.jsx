@@ -21,6 +21,8 @@ import PageDetailsPrivate from "../Components/PageDetailsPrivate/PageDetailsPriv
 import Loading from "../Components/Loading/Loading";
 import ClassUpdate from "../Components/ClassUpdate/ClassUpdate";
 import AllAdminClass from "../Dashboard/AdminDashboard/AllAdminClass";
+import StudentRoute from "../Routes/StudentRoute";
+import Payment from "../Dashboard/StudentDasgboard/Payment";
 
 export const router  = createBrowserRouter([
     {
@@ -112,6 +114,15 @@ export const router  = createBrowserRouter([
                 element: <TeacherRoute>
                     <ClassUpdate></ClassUpdate>
                 </TeacherRoute>
+            },
+
+
+            // student route
+            {
+                path: 'payment/:id',
+                element: <StudentRoute>
+                    <Payment></Payment>
+                </StudentRoute>
             }
         ]
     }
