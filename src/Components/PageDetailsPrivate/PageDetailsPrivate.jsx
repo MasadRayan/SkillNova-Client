@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollRestoration, useNavigate, useParams } from 'react-router';
+import { Link, ScrollRestoration, useNavigate, useParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { FaUser, FaTag, FaDollarSign, FaClock, FaUsers } from 'react-icons/fa';
 import { motion } from 'framer-motion';
@@ -9,8 +9,9 @@ import Loading from '../Loading/Loading';
 const PageDetailsPrivate = () => {
     const { id } = useParams();
     const axiosSecure = useAxiosSecure();
-    const navigate = useNavigate()
+    const navigate = useNavigate();
 
+    // get course details
     const { data: course, isLoading } = useQuery({
         queryKey: ['classDetails', id],
         queryFn: async () => {
@@ -23,7 +24,7 @@ const PageDetailsPrivate = () => {
 
     const handlePayment = (id) => {
         navigate(`/dashboard/payment/${id}`);
-    }
+    };
 
     return (
         <div className="container mx-auto p-4 md:p-8 ">
@@ -36,12 +37,11 @@ const PageDetailsPrivate = () => {
                         transition={{ duration: 0.5 }}
                         className="bg-base-200 p-6 rounded-xl shadow"
                     >
-                        <img 
-                            src={course.image} 
-                            alt={course.title} 
+                        <img
+                            src={course.image}
+                            alt={course.title}
                             className="rounded-xl w-full h-auto object-cover mb-6"
                         />
-                        
 
                         <h2 className="text-3xl font-bold mt-4">{course.title}</h2>
                         <div className="flex items-center gap-4 mt-2 text-sm">
@@ -87,12 +87,21 @@ const PageDetailsPrivate = () => {
                             <div className='divider'></div>
                             <p className='py-2 text-lg font-semibold'><FaDollarSign className="inline text-[#07A698] mr-2" /> Fee: ${course.price}</p>
                         </div>
-                        <button onClick={() => handlePayment(course._id)} className='btn bg-[#07A698] w-full mt-5'>Pay ${course.price}</button>
-                    </div>
 
+                        <button
+                            onClick={() => handlePayment(course._id)}
+                            className='btn bg-[#07A698] w-full mt-5'
+                        >
+                            Pay ${course.price}
+                        </button>
+
+                        <Link to={'/allClasses'} className='btn mt-4 w-full bg-[#07A698]'>
+                            Back to All Classes
+                        </Link>
+                    </div>
                 </motion.div>
             </div>
-            <ScrollRestoration></ScrollRestoration>
+            <ScrollRestoration />
         </div>
     );
 };

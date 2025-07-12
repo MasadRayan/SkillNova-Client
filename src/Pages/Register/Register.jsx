@@ -80,8 +80,8 @@ const Register = () => {
                 }
                 const userRes = await axiosInstance.post('/users', userInfo);
 
-                navigate(from);
                 toast.success("Your Profile has been created")
+                navigate(from);
             })
             .catch((error) => {
                 const errorMessage = error.message;

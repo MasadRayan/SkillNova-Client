@@ -6,18 +6,24 @@ import ThemeToggle from '../ThemeToggle/ThemeToggle';
 import Logo from '../Logo/Logo';
 
 const Navbar = () => {
-    const { user, logOut } = useAuth();
+    const { user, logOut, setUser } = useAuth();
     const [isDrawerOpen, setIsDrawerOpen] = useState(false);
     const [isProfileOpen, setIsProfileOpen] = useState(false);
 
     const toggleDrawer = () => setIsDrawerOpen(!isDrawerOpen);
     const toggleProfile = () => setIsProfileOpen(!isProfileOpen);
 
-    const handleLogOut = () => {
-        logOut()
-            .then(() => setIsProfileOpen(false))
-            .catch((error) => console.error(error));
+    const handleLogOut = async () => {
+        try {
+            await logOut();
+            setUser(null); 
+            setIsProfileOpen(false);
+            window.location.reload();
+        } catch (error) {
+            console.error("Logout failed:", error);
+        }
     };
+
 
     const links = (
         <>
@@ -62,7 +68,7 @@ const Navbar = () => {
                                 <div className="text-center">
                                     <p className="font-semibold text-lg">{user.displayName}</p>
                                 </div>
-                                <Link 
+                                <Link
                                     to="/dashboard"
                                     onClick={() => setIsProfileOpen(false)}
                                     className="btn btn-sm text-white bg-[#07A698] w-full"

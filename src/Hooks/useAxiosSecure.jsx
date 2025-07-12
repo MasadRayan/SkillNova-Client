@@ -23,3 +23,5 @@ const useAxiosSecure = () => {
 };
 
 export default useAxiosSecure;
+
+// cleanup function

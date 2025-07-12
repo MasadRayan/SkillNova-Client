@@ -23,8 +23,9 @@ import ClassUpdate from "../Components/ClassUpdate/ClassUpdate";
 import AllAdminClass from "../Dashboard/AdminDashboard/AllAdminClass";
 import StudentRoute from "../Routes/StudentRoute";
 import Payment from "../Dashboard/StudentDasgboard/Payment";
+import EnrolledClasses from "../Dashboard/StudentDasgboard/EnrolleClasses";
 
-export const router  = createBrowserRouter([
+export const router = createBrowserRouter([
     {
         path: '/',
         Component: RootLayout,
@@ -43,7 +44,7 @@ export const router  = createBrowserRouter([
             },
             {
                 path: 'allClasses',
-                Component:AllClasses
+                Component: AllClasses
             },
             {
                 path: 'teachON',
@@ -57,8 +58,10 @@ export const router  = createBrowserRouter([
             },
             {
                 path: 'my-class/:id',
-                element: <PageDetailsPrivate></PageDetailsPrivate>
-                
+                element: <PrivateRoute>
+                    <PageDetailsPrivate></PageDetailsPrivate>
+                </PrivateRoute>
+
             },
         ]
     },
@@ -120,8 +123,14 @@ export const router  = createBrowserRouter([
             // student route
             {
                 path: 'payment/:id',
-                element: <StudentRoute>
+                element: <PrivateRoute>
                     <Payment></Payment>
+                </PrivateRoute>
+            },
+            {
+                path: 'enrolledClasses',
+                element: <StudentRoute>
+                    <EnrolledClasses></EnrolledClasses>
                 </StudentRoute>
             }
         ]

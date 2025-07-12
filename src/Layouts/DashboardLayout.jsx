@@ -91,7 +91,7 @@ const DashboardLayout = () => {
                         <>
                             <li>
                                 <NavLink
-                                    to="/dashboard/myEnrollClasses"
+                                    to="/dashboard/enrolledClasses"
                                     className={({ isActive }) =>
                                         `flex items-center gap-3 px-4 py-3 rounded-lg font-semibold transition-colors duration-200 hover:bg-[#07A698] hover:text-white ${isActive ? 'bg-[#07A698] text-white' : ''}`
                                     }

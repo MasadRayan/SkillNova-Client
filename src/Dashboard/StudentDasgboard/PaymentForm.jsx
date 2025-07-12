@@ -84,24 +84,25 @@ const PaymentForm = () => {
             const transactionId = result.paymentIntent.id;
             const paymentData = {
                 classId: id,
-                email : user.email,
+                email: user.email,
                 amount: price,
                 transactionId: result.paymentIntent.id,
                 paymentMethod: result.paymentIntent.payment_method_types
             }
 
-            const paymentRes = await axiosSecure.post('/payments',paymentData)
+            const paymentRes = await axiosSecure.post('/payments', paymentData)
             if (paymentRes.data.paymentInserted) {
                 console.log("done payment");
                 Swal.fire({
                     icon: 'success',
-                    title: 'PAyment Successful!!',
-                    html: `<strong>Transaction ID:</strong> <code>
-                    ${transactionId}</code>`,
+                    title: 'Payment Successful!!',
+                    html: `<strong>Transaction ID:</strong> <code>${transactionId}</code>`,
                     confirmButtonText: "Go to My Classes"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        navigate('/dashboard/enrolledClasses');
+                    }
                 });
-
-                navigate('/dashboard/myClasses')
 
             }
         }

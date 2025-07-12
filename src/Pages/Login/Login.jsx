@@ -60,6 +60,7 @@ const Login = () => {
                     lastLogin: new Date().toISOString()
                 }
                 const userRes = await axiosInstance.post('/users', userInfo);
+                toast.success("You have successfully logged in");
                 navigate(from);
             })
             .catch((error) => {
