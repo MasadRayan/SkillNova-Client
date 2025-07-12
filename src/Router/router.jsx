@@ -118,6 +118,10 @@ export const router = createBrowserRouter([
                     <ClassUpdate></ClassUpdate>
                 </TeacherRoute>
             },
+            {
+                path: 'DetailsClassTeacher/:id'
+            },
+
 
 
             // student route

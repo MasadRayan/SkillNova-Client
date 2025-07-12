@@ -17,8 +17,8 @@ const Navbar = () => {
         try {
             await logOut();
             setUser(null); 
-            setIsProfileOpen(false);
             window.location.reload();
+            setIsProfileOpen(false);
         } catch (error) {
             console.error("Logout failed:", error);
         }
