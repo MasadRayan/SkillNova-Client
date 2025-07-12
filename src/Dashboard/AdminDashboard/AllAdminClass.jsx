@@ -3,11 +3,13 @@ import { useQuery } from '@tanstack/react-query';
 import Swal from 'sweetalert2';
 import useAxiosSecure from '../../Hooks/useAxiosSecure';
 import Loading from '../../Components/Loading/Loading';
+import { useNavigate } from 'react-router';
 
 
 const AllAdminClass = () => {
     const axiosSecure = useAxiosSecure();
     const [page, setPage] = useState(0);
+    const navigate = useNavigate()
 
     const { data, isLoading, refetch } = useQuery({
         queryKey: ['adminClasses', page],
@@ -43,6 +45,10 @@ const AllAdminClass = () => {
             Swal.fire("Error", "Something went wrong.", "error");
         }
     };
+
+    const handleProgress = (id) => {
+        navigate(`/dashboard/ClassDetailsForTeacher/${id}`)
+    }
 
     if (isLoading) {
         return <Loading />;
@@ -83,8 +89,8 @@ const AllAdminClass = () => {
                                 <td>{classItem.category}</td>
                                 <td>
                                     <span className={`badge capitalize ${classItem.status === 'approved' ? 'badge-success' :
-                                            classItem.status === 'rejected' ? 'badge-error' :
-                                                'badge-warning text-white'
+                                        classItem.status === 'rejected' ? 'badge-error' :
+                                            'badge-warning text-white'
                                         }`}>
                                         {classItem.status || 'pending'}
                                     </span>
@@ -101,6 +107,14 @@ const AllAdminClass = () => {
                                         className="btn btn-sm btn-error text-white"
                                     >
                                         Reject
+                                    </button>
+                                    <button
+                                        onClick={() => handleProgress(classItem._id)}
+                                        disabled={classItem.status !== 'approved'}
+                                        className={`btn btn-sm btn-info text-white 
+                                        ${classItem.status !== 'approved' ? 'btn-disabled cursor-not-allowed opacity-50' : ''}`}
+                                    >
+                                        See Progress
                                     </button>
                                 </td>
                             </tr>

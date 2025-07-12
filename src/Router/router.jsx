@@ -24,6 +24,7 @@ import AllAdminClass from "../Dashboard/AdminDashboard/AllAdminClass";
 import StudentRoute from "../Routes/StudentRoute";
 import Payment from "../Dashboard/StudentDasgboard/Payment";
 import EnrolledClasses from "../Dashboard/StudentDasgboard/EnrolleClasses";
+import ClassDetailsForTeacher from "../Dashboard/TeachersDashboard/ClassDetailsForTeacher";
 
 export const router = createBrowserRouter([
     {
@@ -119,7 +120,10 @@ export const router = createBrowserRouter([
                 </TeacherRoute>
             },
             {
-                path: 'DetailsClassTeacher/:id'
+                path: 'ClassDetailsForTeacher/:id',
+                element: <PrivateRoute>
+                    <ClassDetailsForTeacher></ClassDetailsForTeacher>
+                </PrivateRoute>
             },
 
 

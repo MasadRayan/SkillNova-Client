@@ -51,7 +51,7 @@ const MyClasses = () => {
     };
 
     const handleDetails = (id) => {
-        navigate(`/dashboard/DetailsClassTeacher/${id}`)
+        navigate(`/dashboard/ClassDetailsForTeacher/${id}`)
     }
     const handleUpdate = (id) => {
         navigate(`/dashboard/updateClass/${id}`)
@@ -59,7 +59,7 @@ const MyClasses = () => {
 
 
     return (
-        <div className="p-4 md:p-8 container mx-auto">
+        <div className="p-4 md:p-8 md:pt-0 container mx-auto">
             <div className="text-center my-10">
                 <p className="text-3xl md:text-5xl font-bold">
                     My <span className="text-[#07A698]">Classes</span>
@@ -67,7 +67,7 @@ const MyClasses = () => {
             </div>
 
             {classes.length === 0 ? (
-                <div className="text-center py-10">
+                <div className="text-center pb-10">
                     <h2 className="text-xl font-semibold text-gray-500">
                         No classes found!
                     </h2>

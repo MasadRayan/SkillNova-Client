@@ -23,7 +23,6 @@ const PendingTeachers = () => {
 
     const updateStatus = async (id, email, status) => {
         try {
-            // Step 1: Confirmation popup
             const result = await Swal.fire({
                 title: 'Are you sure?',
                 text: `You are about to ${status} this teacher.`,
@@ -36,9 +35,7 @@ const PendingTeachers = () => {
             });
 
             if (result.isConfirmed) {
-                // Step 2: Proceed with the update
                 const res = await axiosSecure.patch(`/teachers/${id}/status`, { status });
-
                 if (res.data.modifiedCount > 0) {
                     const newRole = status === "approved" ? "teacher" : "student";
                     await axiosSecure.patch(`/users/role/${email}`, { role: newRole });
@@ -50,9 +47,6 @@ const PendingTeachers = () => {
                     );
                     refetch();
                 }
-            } else {
-                // User cancelled, optionally do nothing or show cancel message
-                // Swal.fire('Cancelled', 'No changes were made', 'info');
             }
         } catch (error) {
             console.error("Update error:", error);
@@ -60,18 +54,15 @@ const PendingTeachers = () => {
         }
     };
 
-
-    if (isLoading) {
-        return <Loading />;
-    }
+    if (isLoading) return <Loading />;
 
     return (
         <div className="overflow-x-auto p-4">
-            <h2 className="text-2xl font-bold mb-6 text-center">Pending Teacher Requests</h2>
+            <h2 className="text-2xl font-bold mb-6 text-center">Pending & Rejected Teacher Requests</h2>
 
             {pendingTeachers.length === 0 ? (
                 <p className="text-center mt-6 text-lg font-semibold text-gray-500">
-                    No pending teacher requests at the moment.
+                    No pending or rejected teacher requests at the moment.
                 </p>
             ) : (
                 <>
@@ -103,20 +94,34 @@ const PendingTeachers = () => {
                                     <td>{teacher.title}</td>
                                     <td>{teacher.category}</td>
                                     <td>
-                                        <span className="badge badge-warning text-white capitalize">
+                                        <span className={`badge px-4 py-2 rounded-full capitalize ${
+                                            teacher.status === 'approved' ? 'bg-green-500 text-white'
+                                            : teacher.status === 'rejected' ? 'bg-red-500 text-white'
+                                            : 'bg-yellow-500 text-white'
+                                        }`}>
                                             {teacher.status}
                                         </span>
                                     </td>
                                     <td className="flex justify-center gap-2">
                                         <button
                                             onClick={() => updateStatus(teacher._id, teacher.email, "approved")}
-                                            className="btn btn-sm bg-[#07A698] hover:bg-[#068a82] text-white"
+                                            disabled={teacher.status === 'rejected'}
+                                            className={`btn btn-sm flex-1 text-white 
+                                                ${teacher.status === 'rejected' 
+                                                    ? 'btn-disabled opacity-50 cursor-not-allowed' 
+                                                    : 'bg-[#07A698] hover:bg-[#068a82]'
+                                                }`}
                                         >
                                             Approve <FaCheck />
                                         </button>
                                         <button
                                             onClick={() => updateStatus(teacher._id, teacher.email, "rejected")}
-                                            className="btn btn-sm btn-error text-white"
+                                            disabled={teacher.status === 'rejected'}
+                                            className={`btn btn-sm flex-1 text-white 
+                                                ${teacher.status === 'rejected' 
+                                                    ? 'btn-disabled opacity-50 cursor-not-allowed' 
+                                                    : 'btn-error'
+                                                }`}
                                         >
                                             Reject <FaTimes />
                                         </button>
@@ -126,7 +131,6 @@ const PendingTeachers = () => {
                         </tbody>
                     </table>
 
-                    {/* Pagination controls */}
                     <div className="flex justify-center mt-6 space-x-2">
                         {[...Array(totalPages).keys()].map(num => (
                             <button
