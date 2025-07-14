@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { FaDollarSign, FaUsers, FaClock } from 'react-icons/fa';
 import { motion } from 'framer-motion';
@@ -9,26 +9,29 @@ import { useNavigate } from 'react-router';
 const AllClasses = () => {
     const axiosSecure = useAxiosSecure();
     const navigate = useNavigate();
+    const [page, setPage] = useState(0);
 
-    const { data: classes = [], isLoading } = useQuery({
-        queryKey: ['allClasses'],
+    // Fetch paginated classes
+    const { data: paginatedData = {}, isLoading } = useQuery({
+        queryKey: ['allClasses', page],
         queryFn: async () => {
-            const res = await axiosSecure.get('/classes');
+            const res = await axiosSecure.get(`/classes-paginated?page=${page}`);
             return res.data;
         }
     });
-
-    
 
     if (isLoading) {
         return <Loading />;
     }
 
+    const classes = paginatedData.data || [];
+    const totalPages = Math.ceil((paginatedData.total || 0) / (paginatedData.limit || 9));
+
     // Filter only approved classes
     const approvedClasses = classes.filter(cls => cls.status === 'approved');
 
     const handleDetails = (id) => {
-        navigate(`/my-class/${id}`)
+        navigate(`/my-class/${id}`);
     }
 
     return (
@@ -36,7 +39,7 @@ const AllClasses = () => {
             <h2 className="text-3xl font-bold mb-8 text-center">All <span className='text-[#07A698]'>Classes</span></h2>
 
             {approvedClasses.length === 0 ? (
-                <p className="text-center text-lg text-gray-600">No classes available.</p>
+                <p className="text-center text-lg text-gray-600">No classes available on this page.</p>
             ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {approvedClasses.map((classItem) => (
@@ -54,7 +57,6 @@ const AllClasses = () => {
                                     alt={classItem.title}
                                     className="w-full h-48 object-cover rounded-t-xl"
                                 />
-                                
                             </figure>
 
                             <div className="p-4 flex flex-col flex-grow space-y-2">
@@ -90,7 +92,6 @@ const AllClasses = () => {
                                 </div>
 
                                 <div className="mt-4 flex justify-between gap-2">
-                                    
                                     <button
                                         className='btn bg-[#07A698]'
                                         onClick={() => handleDetails(classItem._id)}
@@ -100,6 +101,21 @@ const AllClasses = () => {
                                 </div>
                             </div>
                         </motion.div>
+                    ))}
+                </div>
+            )}
+
+            {/* Pagination */}
+            {totalPages >= 1 && (
+                <div className="flex justify-center mt-10 gap-2">
+                    {Array.from({ length: totalPages }, (_, i) => (
+                        <button
+                            key={i}
+                            onClick={() => setPage(i)}
+                            className={`btn btn-sm ${page === i ? 'bg-[#07A698] text-white' : 'btn-outline'}`}
+                        >
+                            {i + 1}
+                        </button>
                     ))}
                 </div>
             )}

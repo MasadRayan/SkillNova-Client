@@ -167,6 +167,7 @@ const ClassDetailsForTeacher = () => {
                     <h2 className='text-3xl font-bold'>
                         All The <span className='text-[#07A698]'>Assignments</span>
                     </h2>
+                    
                 </div>
 
                 {assignments.length === 0 ? (

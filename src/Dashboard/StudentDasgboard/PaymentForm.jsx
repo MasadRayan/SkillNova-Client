@@ -112,22 +112,60 @@ const PaymentForm = () => {
 
 
     return (
-        <div>
-            <form onSubmit={handleSubmit} className='space-y-4 bg-white p-6 rounded-xl shadow-md w-full max-w-md mx-auto'>
-                <CardElement className='p-2 border rounded'>
+        <div className="max-w-md w-full mx-auto space-y-6 mt-10">
 
-                </CardElement>
-                <button type='submit'
-                    disabled={!stripe}
-                    className='btn btn-primary'
-                >
-                    Pay ${price}
-                </button>
-                {
-                    errMsg && <p className='text-red-500 '>{errMsg}</p>
-                }
+            {/* Class Info Card */}
+            <div className="p-4 rounded-xl shadow-md bg-base-200 w-full">
+                <h2 className="text-xl font-bold mb-2">{cls.title}</h2>
+                <p className="text-sm mb-1"><span className="font-semibold">Instructor:</span> {cls.name}</p>
+                <p className="text-sm mb-1"><span className="font-semibold">Category:</span> {cls.category}</p>
+                <p className="text-sm"><span className="font-semibold">Price:</span> ${cls.price}</p>
+            </div>
+
+            {/* Payment Card Form */}
+            <form onSubmit={handleSubmit}>
+                <div className="p-6 rounded-xl shadow-lg bg-gradient-to-br from-gray-900 to-black text-white space-y-6 w-full">
+                    <div className="flex justify-between items-center">
+                        <div className='flex items-center gap-2'>
+                            <div className="text-sm font-semibold"> BANK</div>
+                            <div className="flex relative mt-1">
+                                <div className="w-6 h-6 bg-red-600 rounded-full"></div>
+                                <div className="w-6 h-6 absolute left-4 bg-yellow-400 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div className="text-2xl font-bold">VISA</div>
+                    </div>
+
+                    <CardElement
+                        options={{
+                            style: {
+                                base: {
+                                    color: "#fff",
+                                    fontSize: "18px",
+                                    iconColor: "#fff",
+                                    "::placeholder": { color: "#bbb" }
+                                },
+                                invalid: { color: "#ff4d4f" }
+                            }
+                        }}
+                        className="p-3 border border-gray-700 rounded-lg bg-transparent"
+                    />
+
+                    <div className="flex justify-between text-sm mt-2">
+                        <div>{user.displayName}</div>
+                    </div>
+
+                    <button
+                        disabled={!stripe}
+                        className="btn w-full bg-gradient-to-r from-red-500 to-yellow-300 mt-4"
+                    >
+                        Pay ${price}
+                    </button>
+                    {errMsg && <p className="text-red-500 mt-2">{errMsg}</p>}
+                </div>
             </form>
         </div>
+
     );
 };
 

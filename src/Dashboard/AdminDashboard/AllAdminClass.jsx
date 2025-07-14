@@ -124,13 +124,13 @@ const AllAdminClass = () => {
             )}
 
             {/* Pagination */}
-            {totalPages > 1 && (
+            {totalPages >= 1 && (
                 <div className="flex justify-center mt-6 gap-2">
                     {Array.from({ length: totalPages }, (_, i) => (
                         <button
                             key={i}
-                            onClick={() => setPage(i + 1)}
-                            className={`btn btn-xs ${page === i + 1 ? 'bg-[#07A698] text-white' : ''}`}
+                            onClick={() => setPage(i )}
+                            className={`btn btn-xs ${page === i  ? 'bg-[#07A698] text-white' : ''}`}
                         >
                             {i + 1}
                         </button>
