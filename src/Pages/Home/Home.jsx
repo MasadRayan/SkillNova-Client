@@ -7,12 +7,14 @@ import BecomeInstructorSection from '../../Components/BecomeInstructorSection/Be
 import OurHeadquater from '../../Components/OurHeadquater/OurHeadquater';
 import FAQ from '../../Components/FAQ/FAQ';
 import ReviewSection from '../../Components/ReviewSection/ReviewSection';
+import TopClasses from '../../Components/TopClasses/TopClasses';
 
 const Home = () => {
     return (
         <div>
             <Banner></Banner>
             <HowWeStartJourney></HowWeStartJourney>
+            <TopClasses></TopClasses>
             <BecomeInstructorSection></BecomeInstructorSection>
             <CompanyMarquee></CompanyMarquee>
             <FAQ></FAQ>

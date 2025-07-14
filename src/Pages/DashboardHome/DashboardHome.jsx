@@ -4,7 +4,6 @@ import Loading from '../../Components/Loading/Loading';
 import StudentHome from './StudentHome';
 import AdminHome from './AdminHome';
 import TeacherHome from './TeacherHome';
-import PendingHome from './PendingHome';
 
 const DashboardHome = () => {
 
@@ -22,9 +21,6 @@ const DashboardHome = () => {
     }
     if (role == 'teacher') {
         return <TeacherHome></TeacherHome>
-    }
-    if (role == 'pending') {
-        return <PendingHome></PendingHome>
     }
 
 
