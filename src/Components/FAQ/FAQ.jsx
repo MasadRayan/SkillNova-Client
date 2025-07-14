@@ -38,7 +38,7 @@ const FAQ = () => {
         <section className="py-16 px-6 bg-base-100">
             <div className="max-w-4xl mx-auto">
                 <Fade cascade damping={0.2} triggerOnce>
-                    <h2 className="text-4xl font-extrabold mb-8 text-center">Frequently Asked Questions</h2>
+                    <h2 className="text-4xl font-extrabold mb-8 text-center">Frequently Asked <span className="text-[#07A698]">Questions</span></h2>
                 </Fade>
 
                 <div className="space-y-4">

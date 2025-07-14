@@ -8,6 +8,7 @@ import OurHeadquater from '../../Components/OurHeadquater/OurHeadquater';
 import FAQ from '../../Components/FAQ/FAQ';
 import ReviewSection from '../../Components/ReviewSection/ReviewSection';
 import TopClasses from '../../Components/TopClasses/TopClasses';
+import DashboardStats from '../../Components/DashboardStats/DashboardStats';
 
 const Home = () => {
     return (
@@ -19,6 +20,7 @@ const Home = () => {
             <CompanyMarquee></CompanyMarquee>
             <FAQ></FAQ>
             <ReviewSection></ReviewSection>
+            <DashboardStats></DashboardStats>
             <OurHeadquater></OurHeadquater>
             <ScrollRestoration></ScrollRestoration>
         </div>

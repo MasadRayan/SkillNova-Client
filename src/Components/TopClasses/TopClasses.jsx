@@ -35,10 +35,10 @@ const TopClasses = () => {
 
     return (
         <section className="py-16 text-center max-w-7xl mx-auto px-4">
-            <h2 className="text-3xl font-bold mb-2 text-gray-800">
+            <h2 className="text-3xl font-bold mb-2 ">
                 Top <span className="text-[#07A698]">Enrolled</span> Classes
             </h2>
-            <p className="text-gray-600 mb-10 max-w-2xl mx-auto">
+            <p className=" mb-10 max-w-2xl mx-auto">
                 Discover our most popular classes loved by students around the globe.
             </p>
 

@@ -26,10 +26,10 @@ export default function ReviewSection() {
     return (
         <section className="py-16 text-center">
             <div className="mx-auto px-4 max-w-7xl">
-                <h2 className="text-3xl font-bold text-gray-800 mb-2">
+                <h2 className="text-4xl font-extrabold mb-2">
                     What our students are saying
                 </h2>
-                <p className="text-gray-600 mb-10 max-w-2xl mx-auto">
+                <p className=" mb-10 max-w-2xl mx-auto">
                     Hear real feedback from learners who've taken our courses and grown their skills & careers.
                 </p>
 
@@ -39,10 +39,12 @@ export default function ReviewSection() {
                         spaceBetween={30}
                         slidesPerView={1}
                         loop={true}
+                        
                         centeredSlides={true}
                         autoplay={{
                             delay: 2000,
-                            disableOnInteraction: false
+                            disableOnInteraction: false,
+                            pauseOnMouseEnter: true,
                         }}
                         breakpoints={{
                             0: { slidesPerView: 1 },

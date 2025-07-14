@@ -8,7 +8,7 @@ const BecomeInstructorSection = () => {
     return (
         <div className='py-16'>
             <div className='text-center font-bold mb-5'>
-                <h2 className='text-3xl md:text-5xl'>Become an  <span className='text-[#07A698]'>Instructor</span></h2>
+                <h2 className='text-4xl font-extrabold'>Become an  <span className='text-[#07A698]'>Instructor</span></h2>
             </div>
             <div
                 className="container mx-auto px-6  flex flex-col md:flex-row items-center gap-12"
