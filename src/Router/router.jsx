@@ -27,6 +27,7 @@ import EnrolledClasses from "../Dashboard/StudentDasgboard/EnrolleClasses";
 import ClassDetailsForTeacher from "../Dashboard/TeachersDashboard/ClassDetailsForTeacher";
 import SubmitAssignment from "../Dashboard/StudentDasgboard/SubmitAssignment";
 import SubmittedAssTeacher from "../Dashboard/TeachersDashboard/SubmittedAssTeacher";
+import PaymentHistory from "../Dashboard/StudentDasgboard/PaymentHistory";
 
 export const router = createBrowserRouter([
     {
@@ -155,6 +156,12 @@ export const router = createBrowserRouter([
                     <SubmitAssignment></SubmitAssignment>
                 </StudentRoute>
 
+            },
+            {
+                path: 'paymentHistory',
+                element: <StudentRoute>
+                    <PaymentHistory></PaymentHistory>
+                </StudentRoute>
             }
         ]
     }

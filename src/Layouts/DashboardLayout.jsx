@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { NavLink, Outlet, ScrollRestoration } from 'react-router';
-import { FiHome, FiUser, FiBookOpen, FiX, FiCheckCircle, FiUsers, FiLayers, FiPlusCircle } from 'react-icons/fi';
+import { FiHome, FiUser, FiBookOpen, FiX, FiCheckCircle, FiUsers, FiLayers, FiPlusCircle, FiCreditCard } from 'react-icons/fi';
 import Logo from '../Components/Logo/Logo';
 import useUserRole from '../Hooks/useUserRole';
 
@@ -98,6 +98,17 @@ const DashboardLayout = () => {
                                     onClick={closeDrawer}
                                 >
                                     <FiBookOpen className="text-xl" /> My Enrolled Classes
+                                </NavLink>
+                            </li>
+                            <li>
+                                <NavLink
+                                    to="/dashboard/paymentHistory"
+                                    className={({ isActive }) =>
+                                        `flex items-center gap-3 px-4 py-3 rounded-lg font-semibold transition-colors duration-200 hover:bg-[#07A698] hover:text-white ${isActive ? 'bg-[#07A698] text-white' : ''}`
+                                    }
+                                    onClick={closeDrawer}
+                                >
+                                    <FiCreditCard className="text-xl" /> Payment History
                                 </NavLink>
                             </li>
 

@@ -6,8 +6,9 @@ import { router } from './Router/router.jsx'
 import AuthProvider from './Context/AuthProvider.jsx'
 import { ToastContainer } from 'react-toastify'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { Buffer } from "buffer";
 
-
+window.Buffer = Buffer;
 const queryClient = new QueryClient()
 
 createRoot(document.getElementById('root')).render(
