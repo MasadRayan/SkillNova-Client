@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form";
-import { useMutation } from "@tanstack/react-query";
-import teacherImage from "../../assets/BeATeacher.jpg"; 
+import { useMutation, useQuery } from "@tanstack/react-query";
+import teacherImage from "../../assets/BeATeacher.jpg";
 import useAuth from "../../Hooks/useAuth";
 import useAxios from "../../Hooks/useAxios";
 import useAxiosSecure from "../../Hooks/useAxiosSecure";
@@ -17,10 +17,21 @@ const BeATeacher = () => {
 
     const { register, handleSubmit, formState: { errors } } = useForm();
 
+    // Check rejected status
+    const { data: rejectionStatus, isLoading: rejectionLoading } = useQuery({
+        queryKey: ['rejectedStatus', user?.email],
+        enabled: !!user?.email,
+        queryFn: async () => {
+            const res = await axiosSecure.get(`/teacher/rejected?email=${user.email}`);
+            return res.data;
+        }
+    });
+    const isRejected = rejectionStatus?.rejected;
+
+    // Mutation to add teacher (for normal submit)
     const teacherMutation = useMutation({
         mutationFn: async (data) => {
-            const teacherRes = await axiosSecure.post("/teachers", data);
-            return teacherRes;
+            return await axiosSecure.post("/teachers", data);
         },
         onSuccess: (teacherRes) => {
             if (teacherRes.data.insertedId) {
@@ -31,7 +42,7 @@ const BeATeacher = () => {
                     timer: 2000,
                     timerProgressBar: true,
                 });
-                navigate("/"); 
+                navigate("/");
             }
         },
         onError: () => {
@@ -39,16 +50,41 @@ const BeATeacher = () => {
         }
     });
 
+    // Mutation to patch rejected teacher
+    const patchMutation = useMutation({
+        mutationFn: async () => {
+            return await axiosSecure.patch(`/teacher/status/${user.email}`, { status: "pending" });
+        },
+        onSuccess: () => {
+            Swal.fire({
+                icon: "success",
+                title: "Request sent again.",
+                showConfirmButton: false,
+                timer: 2000,
+                timerProgressBar: true,
+            });
+        },
+        onError: () => {
+            Swal.fire("Error", "Failed to update status.", "error");
+        }
+    });
+
     const onSubmit = (data) => {
-        const teacherData = {
-            name: user.displayName,
-            photo: user.photoURL,
-            email: user.email,
-            experience: data.experience,
-            title: data.title,
-            category: data.category
-        };
-        teacherMutation.mutate(teacherData);
+        if (isRejected) {
+            // 🔥 Just patch the status to pending
+            patchMutation.mutate();
+        } else {
+            // 🔥 Normal flow: insert new teacher request
+            const teacherData = {
+                name: user.displayName,
+                photo: user.photoURL,
+                email: user.email,
+                experience: data.experience,
+                title: data.title,
+                category: data.category
+            };
+            teacherMutation.mutate(teacherData);
+        }
     };
 
     return (
@@ -68,17 +104,21 @@ const BeATeacher = () => {
                         </>
                     ) : (
                         <>
-                            <h1 className="text-4xl font-bold mb-4">Teach on SkillNova</h1>
+                            <h1 className="text-4xl font-bold mb-4">
+                                {isRejected ? "Your previous request was rejected" : "Teach on SkillNova"}
+                            </h1>
                             <p className="mb-8 text-lg max-w-xl">
-                                Share your expertise with thousands of eager learners. Create courses, manage assignments,
-                                and grow your teaching career on SkillNova.
+                                {isRejected
+                                    ? "But you can request again for another review. Simply click below."
+                                    : "Share your expertise with thousands of eager learners. Create courses, manage assignments, and grow your teaching career on SkillNova."}
                             </p>
 
-                            <h2 className="text-2xl font-semibold mb-6">Apply to become a teacher</h2>
+                            <h2 className="text-2xl font-semibold mb-6">
+                                {isRejected ? "Request review again" : "Apply to become a teacher"}
+                            </h2>
 
                             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-
                                     <div>
                                         <label className="block mb-1 text-sm font-medium">Your Name</label>
                                         <input defaultValue={user.displayName}
@@ -130,7 +170,7 @@ const BeATeacher = () => {
 
                                 <button type="submit"
                                     className="btn w-full mt-2 bg-[#07A698] hover:bg-[#06887b] text-white">
-                                    Submit for Review
+                                    {isRejected ? "Request Again" : "Submit for Review"}
                                 </button>
                             </form>
                         </>
