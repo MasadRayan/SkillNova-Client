@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import useAuth from '../Hooks/useAuth';
 import useUserRole from '../Hooks/useUserRole';
 import Loading from '../Components/Loading/Loading';
@@ -7,6 +7,9 @@ import { FiMail, FiUser, FiShield, FiCheckCircle, FiBook } from 'react-icons/fi'
 import { FaClock } from 'react-icons/fa';
 
 const Profile = () => {
+    useEffect(() => {
+        document.title = "My profile";
+    }, []);
     const { user, loading } = useAuth();
     const { role, roleLoading } = useUserRole();
 
@@ -37,7 +40,7 @@ const Profile = () => {
                     {role === 'admin' && <FiShield className="text-[#07A698]" />}
                     {role === 'teacher' && <FiUser className="text-[#07A698]" />}
                     {role === 'student' && <FiBook className="text-[#07A698]" />}
-                    {role === 'pending' && <FaClock className="text-[#07A698]"/>}
+                    {role === 'pending' && <FaClock className="text-[#07A698]" />}
                     <span className="capitalize">{role}</span>
                 </p>
 

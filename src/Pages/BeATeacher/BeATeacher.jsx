@@ -7,8 +7,12 @@ import useAxiosSecure from "../../Hooks/useAxiosSecure";
 import Swal from "sweetalert2";
 import { ScrollRestoration, useNavigate } from "react-router";
 import useUserRole from "../../Hooks/useUserRole";
+import { useEffect } from "react";
 
 const BeATeacher = () => {
+    useEffect(() => {
+        document.title = "Be An Instructor";
+    }, []);
     const { user } = useAuth();
     const navigate = useNavigate();
     const axiosInstance = useAxios();

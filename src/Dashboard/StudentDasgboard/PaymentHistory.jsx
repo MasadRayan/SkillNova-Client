@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import useAuth from "../../Hooks/useAuth";
 import useAxiosSecure from "../../Hooks/useAxiosSecure";
@@ -7,6 +7,9 @@ import Loading from "../../Components/Loading/Loading";
 import InvoicePDF from "./InvoicePDF";
 
 const PaymentHistory = () => {
+    useEffect(() => {
+  document.title = "Payment History";
+}, []);
     const { user } = useAuth();
     const axiosSecure = useAxiosSecure();
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { FaDollarSign, FaUsers, FaClock } from 'react-icons/fa';
@@ -9,6 +9,9 @@ import useAxiosSecure from '../../Hooks/useAxiosSecure';
 import Loading from '../../Components/Loading/Loading';
 
 const EnrolledClasses = () => {
+    useEffect(() => {
+        document.title = "Enrolled Classes";
+    }, []);
     const { user } = useAuth();
     const axiosSecure = useAxiosSecure();
     const navigate = useNavigate();

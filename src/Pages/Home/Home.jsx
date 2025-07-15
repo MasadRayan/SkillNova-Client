@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import Banner from '../../Components/Banner/Banner';
 import { ScrollRestoration } from 'react-router';
 import CompanyMarquee from '../../Components/CompanyMarquee/CompanyMarquee';
@@ -11,6 +11,9 @@ import TopClasses from '../../Components/TopClasses/TopClasses';
 import DashboardStats from '../../Components/DashboardStats/DashboardStats';
 
 const Home = () => {
+    useEffect(() => {
+        document.title = "Home";
+    }, []);
     return (
         <div>
             <Banner></Banner>

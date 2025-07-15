@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { FaBookOpen, FaClipboardCheck } from 'react-icons/fa';
 import useAuth from '../../Hooks/useAuth';
 import useAxiosSecure from '../../Hooks/useAxiosSecure';
@@ -6,6 +6,9 @@ import { useQuery } from '@tanstack/react-query';
 import Loading from '../../Components/Loading/Loading';
 
 const StudentHome = () => {
+    useEffect(() => {
+        document.title = "Student Dasboard";
+    }, []);
     const { user } = useAuth();
     const axiosSecure = useAxiosSecure();
 

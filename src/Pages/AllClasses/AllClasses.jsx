@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { FaDollarSign, FaUsers, FaClock } from 'react-icons/fa';
 import { motion } from 'framer-motion';
@@ -7,6 +7,9 @@ import Loading from '../../Components/Loading/Loading';
 import { useNavigate } from 'react-router';
 
 const AllClasses = () => {
+    useEffect(() => {
+        document.title = "All Classes";
+    }, []);
     const axiosSecure = useAxiosSecure();
     const navigate = useNavigate();
     const [page, setPage] = useState(0);
