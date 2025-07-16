@@ -9,6 +9,9 @@ import Loading from '../Loading/Loading';
 import axios from 'axios';
 
 const ClassUpdate = () => {
+     useEffect(() => {
+            document.title = "Update Details";
+        }, []);
     const { user } = useAuth();
     const axiosSecure = useAxiosSecure();
     const { id } = useParams();

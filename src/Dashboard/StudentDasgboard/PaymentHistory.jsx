@@ -5,6 +5,7 @@ import useAxiosSecure from "../../Hooks/useAxiosSecure";
 import { PDFDownloadLink } from "@react-pdf/renderer";
 import Loading from "../../Components/Loading/Loading";
 import InvoicePDF from "./InvoicePDF";
+import { ScrollRestoration } from "react-router";
 
 const PaymentHistory = () => {
     useEffect(() => {
@@ -70,6 +71,7 @@ const PaymentHistory = () => {
                     </tbody>
                 </table>
             </div>
+            <ScrollRestoration></ScrollRestoration>
         </div>
     );
 };

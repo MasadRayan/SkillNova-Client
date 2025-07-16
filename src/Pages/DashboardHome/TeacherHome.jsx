@@ -6,6 +6,9 @@ import CountUp from 'react-countup';
 import { motion } from 'framer-motion';
 
 const TeacherHome = () => {
+     useEffect(() => {
+            document.title = "Teacher Dashboard";
+        }, []);
     const { user } = useAuth();
     const axiosSecure = useAxiosSecure();
 

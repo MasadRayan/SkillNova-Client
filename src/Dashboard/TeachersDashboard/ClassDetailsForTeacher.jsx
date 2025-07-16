@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import Swal from 'sweetalert2';
@@ -8,6 +8,9 @@ import useAxiosSecure from '../../Hooks/useAxiosSecure';
 import Loading from '../../Components/Loading/Loading';
 
 const ClassDetailsForTeacher = () => {
+     useEffect(() => {
+        document.title = "Class Details";
+    }, []);
     const { id } = useParams();
     const axiosSecure = useAxiosSecure();
     const queryClient = useQueryClient();

@@ -1,10 +1,13 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import Swal from 'sweetalert2';
 import useAxiosSecure from '../../Hooks/useAxiosSecure';
 import Loading from '../../Components/Loading/Loading';
 
 const AllUsers = () => {
+     useEffect(() => {
+            document.title = "All Users";
+        }, []);
     const axiosSecure = useAxiosSecure();
     const [page, setPage] = useState(0);
     const limit = 10;

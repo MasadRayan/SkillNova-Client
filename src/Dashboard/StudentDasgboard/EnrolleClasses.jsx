@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { FaDollarSign, FaUsers, FaClock } from 'react-icons/fa';
 
-import { useNavigate } from 'react-router';
+import { ScrollRestoration, useNavigate } from 'react-router';
 import useAuth from '../../Hooks/useAuth';
 import useAxiosSecure from '../../Hooks/useAxiosSecure';
 import Loading from '../../Components/Loading/Loading';
@@ -103,6 +103,7 @@ const EnrolledClasses = () => {
                     </div>
                 )
             }
+            <ScrollRestoration></ScrollRestoration>
         </div>
     );
 };

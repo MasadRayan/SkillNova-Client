@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import useAuth from '../../Hooks/useAuth';
 import useAxiosSecure from '../../Hooks/useAxiosSecure';
 import { useQuery } from '@tanstack/react-query';
@@ -7,6 +7,9 @@ import { motion } from 'framer-motion';
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
 const AdminHome = () => {
+     useEffect(() => {
+            document.title = "Admin Dashboard";
+        }, []);
     const { user } = useAuth();
     const axiosSecure = useAxiosSecure();
 

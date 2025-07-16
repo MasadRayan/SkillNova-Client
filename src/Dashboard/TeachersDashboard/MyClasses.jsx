@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { FaUser, FaTag, FaDollarSign, FaUsers, FaClock } from 'react-icons/fa';
@@ -10,6 +10,9 @@ import { useNavigate } from 'react-router';
 
 
 const MyClasses = () => {
+     useEffect(() => {
+        document.title = "My Classes";
+    }, []);
     const { user } = useAuth();
     const axiosSecure = useAxiosSecure();
     const navigate = useNavigate();

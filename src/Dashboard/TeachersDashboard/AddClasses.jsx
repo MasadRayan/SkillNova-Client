@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useMutation } from '@tanstack/react-query';
 import Swal from 'sweetalert2';
@@ -8,6 +8,9 @@ import { useNavigate } from 'react-router';
 import axios from 'axios';
 
 const AddClasses = () => {
+    useEffect(() => {
+        document.title = "Add Classes";
+    }, []);
     const { user } = useAuth();
     const axiosSecure = useAxiosSecure();
 
@@ -32,7 +35,7 @@ const AddClasses = () => {
             );
 
             console.log('Uploaded image URL:', res.data.secure_url);
-            setImageUrl(res.data.secure_url); 
+            setImageUrl(res.data.secure_url);
         } catch (error) {
             console.error("Cloudinary upload failed:", error);
         }

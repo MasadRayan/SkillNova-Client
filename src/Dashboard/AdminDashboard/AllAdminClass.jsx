@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import Swal from 'sweetalert2';
 import useAxiosSecure from '../../Hooks/useAxiosSecure';
@@ -7,6 +7,9 @@ import { useNavigate } from 'react-router';
 
 
 const AllAdminClass = () => {
+     useEffect(() => {
+            document.title = "All Classes";
+        }, []);
     const axiosSecure = useAxiosSecure();
     const [page, setPage] = useState(0);
     const navigate = useNavigate()

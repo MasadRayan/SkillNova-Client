@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import Swal from 'sweetalert2';
@@ -9,6 +9,9 @@ import useAuth from '../../Hooks/useAuth';
 import StarRatings from 'react-star-ratings';
 
 const SubmitAssignment = () => {
+     useEffect(() => {
+            document.title = "Assignments Page";
+        }, []);
     const { id } = useParams(); // classId
     const axiosSecure = useAxiosSecure();
     const queryClient = useQueryClient();

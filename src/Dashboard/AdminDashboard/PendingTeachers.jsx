@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import Swal from 'sweetalert2';
 import { FaCheck, FaTimes } from 'react-icons/fa';
@@ -6,6 +6,9 @@ import Loading from '../../Components/Loading/Loading';
 import useAxiosSecure from '../../Hooks/useAxiosSecure';
 
 const PendingTeachers = () => {
+     useEffect(() => {
+            document.title = "Teachers Request";
+        }, []);
     const axiosSecure = useAxiosSecure();
     const [page, setPage] = useState(1);
     const limit = 10;
