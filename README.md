@@ -1,5 +1,5 @@
 # 🌟 SkillNova  
-🔗 CLIENT SIDE LIVE LOCATION: https://skillnova-edu.web.app  
+🔗 CLIENT SIDE LIVE LOCATION: https://skill-nova-app.web.app/
 
 > **SkillNova** is a modern EdTech platform that empowers students and teachers with a seamless experience for managing classes, assignments, and learning progress. Featuring secure authentication, dynamic dashboards, real-time payments, and a sleek responsive design.
 
