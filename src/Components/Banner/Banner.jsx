@@ -47,13 +47,14 @@ const Banner = () => {
                                 <p className="mt-4 text-gray-600">
                                     Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit.
                                 </p>
-                                <motion.button
+                                <Link
+                                    to={'/allClasses'}
                                     whileHover={{ scale: 1.05 }}
                                     whileTap={{ scale: 0.95 }}
                                     className="mt-6 btn bg-[#07A698] text-white hover:bg-[#069182] py-4"
                                 >
                                     All Classes
-                                </motion.button>
+                                </Link>
                             </motion.div>
 
                             {/* Right image */}
@@ -94,9 +95,9 @@ const Banner = () => {
                                     Our curated courses are designed to help you grow step-by-step. Learn from top instructors and build real-world skills.
                                 </p>
                                 <div className="mt-6">
-                                    <button className="bg-[#07A698] text-white hover:bg-[#069182] btn py-4">
+                                    <Link  to={'/allClasses'} className="bg-[#07A698] text-white hover:bg-[#069182] btn py-4">
                                         All Classes
-                                    </button>
+                                    </Link>
                                 </div>
                             </motion.div>
 
@@ -145,7 +146,7 @@ const Banner = () => {
                                     animate={{ opacity: 1, scale: 1 }}
                                     transition={{ delay: 0.3, duration: 0.5 }}
                                 >
-                                    <Link to={''} className="bg-[#07A698] text-white btn py-4 text-base font-semibold hover:bg-[#069182] transition">
+                                    <Link  to={'/allClasses'} className="bg-[#07A698] text-white btn py-4 text-base font-semibold hover:bg-[#069182] transition">
                                         All Classes
                                     </Link>
                                 </motion.div>
