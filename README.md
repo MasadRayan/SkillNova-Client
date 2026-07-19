@@ -1,122 +1,252 @@
-# 🌟 SkillNova  
-🔗 CLIENT SIDE LIVE LOCATION: https://skill-nova-app.web.app/
+# 🌟 SkillNova
 
-> **SkillNova** is a modern EdTech platform that empowers students and teachers with a seamless experience for managing classes, assignments, and learning progress. Featuring secure authentication, dynamic dashboards, real-time payments, and a sleek responsive design.
-
----
-
-## 🔐 Authentication Features
-- 🔑 New users can register with name, email, password, and photo.
-- 🔓 Social Login via Google supported.
-- 🔒 Role-based protected routes for students, teachers, and admins.
-- ✅ Firebase JWT authentication with backend route protection.
-- 🔁 Auto logout & session tracking.
-- 🔔 Success and error feedback with React Toastify.
+> **SkillNova** is a full-stack MERN-based e-learning platform that connects students, teachers, and administrators in a single learning management system. Students can browse and enroll in courses, complete assignments, and track their learning progress. Teachers can create and manage classes and assignments, while administrators oversee users, teacher requests, and platform activities through dedicated dashboards.
 
 ---
 
-## 🏠 Home Page Features
-- 🧭 Navigation: Dynamic navbar with routes based on login status and role.
-- 🖼️ Hero section with engaging intro and call to action.
-- 📚 Featured Classes carousel showing trending content.
-- 👨‍🏫 “Why SkillNova” section explaining platform benefits.
-- 👨‍🎓 Testimonials section with real student reviews.
-- 📈 Stats section with animated counters (CountUp) on scroll.
-- 🎨 Modern footer with navigation and social icons.
+## 🔗 Live Links
+
+🌐 **Client:** https://skill-nova-app.web.app/
+
+🖥️ **Server:** https://your-server-link.com
+
+📂 **Client Repository:** https://github.com/your-username/client-repository
+
+📂 **Server Repository:** https://github.com/your-username/server-repository
 
 ---
 
-## 📱 Responsive Layout
-- ✅ Fully responsive: Mobile, Tablet, Desktop optimized.
-- 💨 Tailwind CSS and Daisy UI based clean design.
-- 🌗 Dark mode supported for better accessibility.
+# 🚀 Technologies Used
+
+### 🎨 Frontend
+- React.js
+- React Router
+- Tailwind CSS
+- DaisyUI
+- Framer Motion
+- Axios
+- TanStack Query
+- React Hook Form
+- Firebase Authentication
+- Stripe
+
+### ⚙️ Backend
+- Node.js
+- Express.js
+- MongoDB
+- Firebase Admin SDK
+- JWT Authentication
 
 ---
 
-## 🔄 Routing Structure
+# ✨ Key Features
 
-| Route                        | Description                             |
-|-----------------------------|-----------------------------------------|
-| `/`                         | Home Page                               |
-| `/login` & `/register`      | Auth pages                              |
-| `/dashboard/student`        | Student Dashboard                       |
-| `/dashboard/teacher`        | Teacher Dashboard                       |
-| `/dashboard/admin`          | Admin Dashboard                         |
-| `/classes`                  | Explore all classes                     |
-| `/payment-history`          | Student payment history + invoices      |
-| `/404`                      | Custom Not Found page                   |
-
----
-
-## 👩‍🏫 Role-Based Dashboard Features
-
-### 🧑‍🎓 Student Dashboard
-- 📦 View enrolled classes.
-- 📝 Submit assignments.
-- 💳 View payment history (with downloadable PDF invoices).
-- 📜 Invoice PDF includes logo, watermark, paid date, and styled table.
-
-### 👨‍🏫 Teacher Dashboard
-- ➕ Add and manage classes.
-- ✅ View assignments submitted.
-- 💸 See total earnings, enrolled students.
-
-### 🛡️ Admin Dashboard
-- 🔍 Overview of total users, classes, earnings, submissions.
-- 📊 Pie chart of platform stats.
-- 🧑 Manage users and teacher approvals.
+- 🔐 Secure Firebase Authentication with JWT authorization.
+- 👨‍🎓 Role-based dashboards for Students, Teachers, and Admins.
+- 📚 Browse and enroll in available classes.
+- 💳 Secure Stripe payment integration.
+- 📝 Assignment creation and submission system.
+- 📈 Student dashboard with learning progress tracking.
+- 👨‍🏫 Teacher dashboard to manage classes and assignments.
+- 🛡️ Admin dashboard to approve teachers and manage users.
+- 📄 Downloadable payment invoices in PDF format.
+- 📱 Fully responsive design for Mobile, Tablet, and Desktop.
+- 🎬 Smooth animations with Framer Motion and AOS.
 
 ---
 
-## 📄 PDF Invoice Features (Payment History)
-- 📎 Custom-styled downloadable invoice.
-- 🖼️ Logo at the top.
-- 🧾 Table layout for multiple items.
-- 🕓 Paid date in *italics*.
-- 💧 Semi-transparent “PAID” watermark across the page.
+# 📦 Dependencies
+
+### Frontend
+
+- react
+- react-router
+- @tanstack/react-query
+- axios
+- firebase
+- react-hook-form
+- swiper
+- framer-motion
+- react-icons
+- sweetalert2
+- react-toastify
+- aos
+- react-countup
+- @stripe/react-stripe-js
+- @stripe/stripe-js
+- @react-pdf/renderer
+- react-rating-stars-component
+- date-fns
+
+### Backend
+
+- express
+- mongodb
+- firebase-admin
+- jsonwebtoken
+- stripe
+- cors
+- dotenv
+- cookie-parser
 
 ---
 
-## 🌈 UI/UX & Animations
-- 🎞️ Framer Motion, React Awesome Reveal for transitions.
-- 📢 Toasts and Alerts: React Toastify + SweetAlert2.
-- 🧩 Icons from React Icons.
-- 🌀 CountUp + AOS for counters and scroll effects.
+# 📁 Folder Structure
+
+```bash
+SkillNova/
+│── client/
+│   ├── public/
+│   ├── src/
+│   │   ├── Assets/
+│   │   ├── Components/
+│   │   ├── Context/
+│   │   ├── Firebase/
+│   │   ├── Hooks/
+│   │   ├── Layouts/
+│   │   ├── Pages/
+│   │   ├── Routes/
+│   │   └── main.jsx
+│   └── package.json
+│
+│── server/
+│   ├── index.js
+│   ├── middleware/
+│   ├── utils/
+│   ├── package.json
+│   └── .env
+│
+└── README.md
+```
 
 ---
 
-## 🔧 Tools & Packages Used
+# ⚡ Installation & Local Setup
 
-| Feature               | Package/Tool                              |
-|-----------------------|-------------------------------------------|
-| Frontend              | React (v19.1.0)                           |
-| Styling               | Tailwind CSS, Daisy UI (v4.1.8)           |
-| Routing               | React Router DOM (v7.6.2)                 |
-| Backend Auth          | Firebase Admin SDK + JWT                  |
-| Backend Framework     | Node.js + Express                         |
-| Database              | MongoDB Atlas (via Mongoose)              |
-| Animation             | Framer Motion, AOS, CountUp               |
-| Icons                 | React Icons (v5.5.0)                      |
-| PDF                   | @react-pdf/renderer (v3.1.14)             |
-| Notifications         | React Toastify, SweetAlert2               |
-| Date Tools            | Date-fns (v4.1.0)                         |
-| API Communication     | Axios (v1.9.0)                            |
+## 1️⃣ Clone the repositories
+
+```bash
+git clone https://github.com/your-username/client-repository.git
+
+git clone https://github.com/your-username/server-repository.git
+```
 
 ---
 
-## 🖥️ Backend & Server Info
-- 🔐 Firebase Admin SDK for ID token verification.
-- 🧮 Aggregated APIs for dashboard data (stats, payments, earnings).
-- 🔃 Protected APIs with JWT.
-- ⚙️ `.env` used for securing credentials and keys.
+## 2️⃣ Install dependencies
+
+### Client
+
+```bash
+cd client-repository
+npm install
+```
+
+### Server
+
+```bash
+cd server-repository
+npm install
+```
 
 ---
 
-## 🧪 Bonus Features
-- 🎨 Dynamic teacher rejection re-request logic.
-- 📜 Styled Invoices with watermark and branding.
-- 📊 Pie chart on admin dashboard.
-- 🔄 Dashboard counters update dynamically from MongoDB.
-- 🔁 Student view persists previous payment history.
+## 3️⃣ Configure Environment Variables
 
+### Client (.env)
 
+```env
+VITE_API_URL=
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_AUTH_DOMAIN=
+VITE_FIREBASE_PROJECT_ID=
+VITE_FIREBASE_STORAGE_BUCKET=
+VITE_FIREBASE_MESSAGING_SENDER_ID=
+VITE_FIREBASE_APP_ID=
+VITE_STRIPE_PUBLISHABLE_KEY=
+VITE_CLOUDINARY_CLOUD_NAME=
+VITE_CLOUDINARY_UPLOAD_PRESET=
+```
+
+### Server (.env)
+
+```env
+PORT=
+DB_USER=
+DB_PASS=
+JWT_SECRET=
+FIREBASE_SERVICE_ACCOUNT=
+STRIPE_SECRET_KEY=
+```
+
+---
+
+## 4️⃣ Start the development server
+
+### Client
+
+```bash
+npm run dev
+```
+
+### Server
+
+```bash
+nodemon index.js
+```
+
+or
+
+```bash
+npm start
+```
+
+---
+
+# 🌟 Project Highlights
+
+✅ Role-based Authentication
+
+✅ Secure JWT Protected APIs
+
+✅ Stripe Payment Gateway
+
+✅ Dynamic Student Dashboard
+
+✅ Teacher Class Management
+
+✅ Assignment Submission System
+
+✅ Admin Dashboard Analytics
+
+✅ PDF Invoice Generation
+
+✅ Responsive UI Design
+
+✅ Modern Animations & Interactive UI
+
+---
+
+# 🔮 Future Improvements
+
+- 💬 Real-time chat between students and teachers.
+- 🎥 Live online classes.
+- 🏆 Certificate generation after course completion.
+- 🔔 Real-time notifications.
+- 📊 Advanced analytics dashboard.
+
+---
+
+# 👨‍💻 Author
+
+**Masad Rayan**
+
+Full Stack MERN Developer
+
+📧 Email: your-email@example.com
+
+🌐 Portfolio: https://your-portfolio.com
+
+💼 LinkedIn: https://linkedin.com/in/your-profile
+
+🐙 GitHub: https://github.com/your-username
