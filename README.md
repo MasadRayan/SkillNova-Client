@@ -8,11 +8,9 @@
 
 🌐 **Client:** https://skill-nova-app.web.app/
 
-🖥️ **Server:** https://your-server-link.com
+🖥️ **Server Repository:** https://github.com/MasadRayan/SkillNova-Server
 
-📂 **Client Repository:** https://github.com/your-username/client-repository
-
-📂 **Server Repository:** https://github.com/your-username/server-repository
+📂 **Client Repository:** https://github.com/MasadRayan/SkillNova-Client
 
 ---
 
