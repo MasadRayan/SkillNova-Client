@@ -241,12 +241,8 @@ npm start
 
 **Masad Rayan**
 
-Full Stack MERN Developer
+Full Stack Web Developer
 
-📧 Email: your-email@example.com
+🌐 Portfolio: https://masad-rayan-portfolio.vercel.app/#home
 
-🌐 Portfolio: https://your-portfolio.com
-
-💼 LinkedIn: https://linkedin.com/in/your-profile
-
-🐙 GitHub: https://github.com/your-username
+🐙 GitHub: https://github.com/MasadRayan
